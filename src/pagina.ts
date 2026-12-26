@@ -6,8 +6,8 @@ const nav = () => `<nav aria-label="Principal"><a href="/#resolver">Sistemas</a>
 const topo = () => `
 <header class="largura"><a class="nome" href="/">${pessoa.nome}</a>${nav()}</header>`
 
-// o link do Gmail abre no navegador; o mailto sozinho não faz nada sem um programa de e-mail
-const contato = () => `<div class="contato"><a class="botao" href="https://mail.google.com/mail/?view=cm&fs=1&to=${pessoa.email}" ${externo}>Enviar e-mail</a><a class="botao vazado" href="${pessoa.github}" ${externo}>GitHub</a><a class="endereco" href="mailto:${pessoa.email}">${pessoa.email}</a></div>`
+// o link do Gmail abre no navegador; um link mailto não faz nada sem um programa de e-mail
+const contato = () => `<div class="contato"><a class="botao" href="https://mail.google.com/mail/?view=cm&fs=1&to=${pessoa.email}" ${externo}>Enviar e-mail</a><a class="botao vazado" href="${pessoa.github}" ${externo}>GitHub</a></div>`
 
 const rodape = (nota: string) => `
 <footer class="largura" id="contato"><h2>${pessoa.convite}</h2>${contato()}

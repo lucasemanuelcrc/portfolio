@@ -42,9 +42,10 @@ h1, h2 { letter-spacing:-.035em; line-height:1.04; font-weight:600; text-wrap:ba
 .cartao img { width:7.5rem }
 .cartao em { margin-left:auto; font:400 1.6rem 'Familjen Grotesk Variable',sans-serif; letter-spacing:0 }
 .inicial { border:0; padding-block:6rem 2.5rem }
-.inicial > div { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1.5rem; margin-bottom:3rem }
+.inicial > div { display:flex; flex-direction:column; align-items:center; text-align:center; gap:1.5rem; margin-bottom:3rem }
+.inicial .contato { justify-content:center }
 .inicial h2 { font-size:clamp(1.6rem,3vw,2.4rem); margin:0 }
-footer.inicial small { display:flex; gap:2rem; margin:0; padding-top:1.5rem; border-top:1px solid #16161a1f }
+footer.inicial small { display:flex; justify-content:center; gap:2rem; margin:0; padding-top:1.5rem; border-top:1px solid #16161a1f }
 footer.inicial small a { text-decoration:none }
 @media (prefers-reduced-motion:no-preference) {
   .pendulo { animation:assenta 3.6s ease-out both }
@@ -110,7 +111,6 @@ footer.inicial small a { text-decoration:none }
 .contato { display:flex; flex-wrap:wrap; gap:.8rem 1rem; align-items:center }
 .botao.vazado { background:none; color:#16161a; box-shadow:inset 0 0 0 1px #16161a }
 .botao.vazado:hover { background:#16161a14 }
-.endereco { flex-basis:100%; font-size:1rem; color:#5f5b66; text-decoration:underline; text-underline-offset:.2em; overflow-wrap:anywhere }
 footer { border-top:1px solid #16161a1f; padding-block:6rem 3rem }
 footer h2 { font-size:clamp(2rem,4vw,3.4rem); margin-bottom:2rem }
 footer small { display:block; margin-top:4rem; color:#6a6670 }
