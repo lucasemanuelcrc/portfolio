@@ -29,7 +29,7 @@ h1, h2 { letter-spacing:-.035em; line-height:1.04; font-weight:600; text-wrap:ba
 .logo strong { font-size:clamp(5rem,13vw,11rem); line-height:.85; font-weight:600; letter-spacing:-.06em }
 .abertura h1 { font-size:clamp(1.8rem,3.4vw,2.8rem); font-weight:500; margin:1.6rem 0 1.8rem }
 
-.escolha { padding-block:2rem 1rem; scroll-margin-top:1rem }
+.escolha { min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding-block:4rem }
 .escolha h2 { font-size:clamp(2.2rem,4.6vw,3.8rem); text-align:center; margin-bottom:2.2rem }
 .escolha > div { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem }
 .cartao { display:flex; flex-direction:column; min-height:27rem; border-radius:1.8rem; padding:2rem 1.7rem 1.6rem; background:#fbfaf7; border:1px solid #16161a1c; border-top:3px solid #b8862f; transition:translate .25s }
