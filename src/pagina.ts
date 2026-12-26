@@ -6,9 +6,12 @@ const nav = () => `<nav aria-label="Principal"><a href="/#resolver">Sistemas</a>
 const topo = () => `
 <header class="largura"><a class="nome" href="/">${pessoa.nome}</a>${nav()}</header>`
 
+// o link do Gmail abre no navegador; o mailto sozinho não faz nada sem um programa de e-mail
+const contato = () => `<div class="contato"><a class="botao" href="https://mail.google.com/mail/?view=cm&fs=1&to=${pessoa.email}" ${externo}>Enviar e-mail</a><a class="botao vazado" href="${pessoa.github}" ${externo}>GitHub</a><a class="endereco" href="mailto:${pessoa.email}">${pessoa.email}</a></div>`
+
 const rodape = (nota: string) => `
-<footer class="largura" id="contato"><h2>${pessoa.convite}</h2><a class="botao" href="mailto:${pessoa.email}">Fale com a gente</a>
-<small>${pessoa.nome} · ${pessoa.lema}${nota} · <a href="${pessoa.github}" ${externo}>GitHub</a></small></footer>`
+<footer class="largura" id="contato"><h2>${pessoa.convite}</h2>${contato()}
+<small>${pessoa.nome} · ${pessoa.lema}${nota}</small></footer>`
 
 const linha = ({ id, marca, dor, curto }: Sistema) => `
 <a class="linha" href="/${id}.html"><strong class="marca ${id}">${marca}</strong><span><q>${dor}</q>${curto}</span><b aria-hidden="true">→</b></a>`
@@ -27,8 +30,8 @@ const inicio = () => `
 <section class="abertura largura">${nav()}<div class="logo" role="img" aria-label="prumo"><div class="pendulo"></div><strong>${pessoa.nome}</strong></div><h1>${pessoa.lema}</h1><a class="botao" href="#resolver">Começar ↓</a></section>
 <section class="escolha largura" id="resolver"><h2>${pessoa.escolha}</h2><div>${sistemas.map(cartao).join('')}</div></section>
 </main>
-<footer class="largura inicial" id="contato"><div><h2>${pessoa.convite}</h2><a class="botao" href="mailto:${pessoa.email}">Fale com a gente</a></div>
-<small><a href="/sobre.html">Sobre nós</a><a href="${pessoa.github}" ${externo}>GitHub</a></small></footer>`
+<footer class="largura inicial" id="contato"><div><h2>${pessoa.convite}</h2>${contato()}</div>
+<small><a href="/sobre.html">Sobre nós</a></small></footer>`
 
 const sobre = () => `${topo()}
 <main>
