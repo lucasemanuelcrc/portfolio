@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@fontsource-variable/familjen-grotesk": "^6.0.0",
+    "@fontsource-variable/martian-mono": "^6.0.0",
     "@fontsource/fraunces": "^6.0.0",
     "@fontsource/young-serif": "^6.0.0"
   },

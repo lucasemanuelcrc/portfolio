@@ -2,7 +2,7 @@
 export const pessoa = {
   nome: 'Prumo',
   titulo: 'Um ecossistema para o dia a dia.',
-  apoio: 'Stash e Wallet são o começo do nosso ecossistema, e já funcionam com a mesma conta.',
+  apoio: 'Stash, Wallet e Stack são o começo do nosso ecossistema, e funcionam com a mesma conta.',
   convite: 'Precisa de um sistema para o seu dia a dia?',
   email: 'lucasemanuelcrc@gmail.com',
   github: 'https://github.com/lucasemanuelcrc',
@@ -10,7 +10,7 @@ export const pessoa = {
 
 export type Tela = { id: string; nome: string; descricao: string }
 export type Sistema = {
-  id: 'stash' | 'wallet'
+  id: 'stash' | 'wallet' | 'stack'
   nome: string
   marca: string
   resumo: string
@@ -61,6 +61,26 @@ export const sistemas: Sistema[] = [
       { titulo: 'O mês em uma tela', texto: 'Saldo, gastos e quanto sobra por dia.' },
       { titulo: 'Cartão sem surpresa', texto: 'Faturas e compras parceladas, mês a mês.' },
       { titulo: 'Aviso antes da cobrança', texto: 'Mostra o que será cobrado nos próximos cinco dias.' },
+    ],
+  },
+  {
+    id: 'stack',
+    nome: 'Stack',
+    marca: 'stack<i></i>',
+    resumo: 'Estudo de desenvolvimento, programação e IA. Mostra o que estudar, onde procurar e guarda onde você parou.',
+    site: 'https://stack-ten-gray.vercel.app',
+    codigo: 'https://github.com/lucasemanuelcrc/stack',
+    acesso: 'Entra com a mesma conta do Wallet.',
+    telas: [
+      { id: 'hoje', nome: 'Hoje', descricao: 'Próximo passo da trilha, a nota de onde parou e o caminho já percorrido' },
+      { id: 'trilhas', nome: 'Trilhas', descricao: 'Trilhas em andamento, com os passos ligados por um caminho' },
+      { id: 'prontas', nome: 'Trilhas prontas', descricao: 'Trilhas prontas de base, web, IA e avançado' },
+      { id: 'notas', nome: 'Anotações', descricao: 'Anotação com texto e um trecho de código' },
+    ],
+    vantagens: [
+      { titulo: 'Saiba o que estudar', texto: 'Trilhas prontas, do começo ao avançado, ou as suas.' },
+      { titulo: 'Volte de onde parou', texto: 'O próximo passo e a sua nota aparecem ao abrir.' },
+      { titulo: 'Código junto', texto: 'Anotações com trechos de código, links e projetos de prática.' },
     ],
   },
 ]
