@@ -7,11 +7,15 @@ const topo = () => `
 <header class="largura"><a class="nome" href="/">${pessoa.nome}</a>${nav()}</header>`
 
 // o link do Gmail abre no navegador; um link mailto não faz nada sem um programa de e-mail
-const contato = () => `<div class="contato"><a class="botao" href="https://mail.google.com/mail/?view=cm&fs=1&to=${pessoa.email}" ${externo}>Enviar e-mail</a><a class="botao vazado" href="${pessoa.github}" ${externo}>GitHub</a></div>`
-
 const rodape = (nota: string) => `
-<footer class="largura" id="contato"><h2>${pessoa.convite}</h2>${contato()}
-<small>${pessoa.nome} · ${pessoa.lema}${nota}</small></footer>`
+<footer class="rodape" id="contato"><div class="largura">
+<div class="faixa">
+<div><a class="nome" href="/">${pessoa.nome}</a><p>${pessoa.lema}</p></div>
+<nav aria-label="Rodapé">${sistemas.map(s => `<a href="/${s.id}.html">${s.nome}</a>`).join('')}<a href="/sobre.html">Sobre nós</a><a href="${pessoa.github}" ${externo}>GitHub</a></nav>
+<div class="chamada"><span>${pessoa.convite}</span><a class="botao" href="https://mail.google.com/mail/?view=cm&fs=1&to=${pessoa.email}" ${externo}>Enviar e-mail</a></div>
+</div>
+<div class="fim"><span>© 2026 ${pessoa.nome}${nota}</span><a href="#">Voltar ao topo ↑</a></div>
+</div></footer>`
 
 const linha = ({ id, marca, dor, curto }: Sistema) => `
 <a class="linha" href="/${id}.html"><strong class="marca ${id}">${marca}</strong><span><q>${dor}</q>${curto}</span><b aria-hidden="true">→</b></a>`
@@ -30,8 +34,7 @@ const inicio = () => `
 <section class="abertura largura">${nav()}<div class="logo" role="img" aria-label="prumo"><div class="pendulo"></div><strong>${pessoa.nome}</strong></div><h1>${pessoa.lema}</h1><a class="botao" href="#resolver">Começar ↓</a></section>
 <section class="escolha largura" id="resolver"><h2>${pessoa.escolha}</h2><div>${sistemas.map(cartao).join('')}</div></section>
 </main>
-<footer class="largura inicial" id="contato"><div><h2>${pessoa.convite}</h2>${contato()}</div>
-<small><a href="/sobre.html">Sobre nós</a></small></footer>`
+${rodape('')}`
 
 const sobre = () => `${topo()}
 <main>

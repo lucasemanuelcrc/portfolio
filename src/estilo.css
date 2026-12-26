@@ -41,12 +41,6 @@ h1, h2 { letter-spacing:-.035em; line-height:1.04; font-weight:600; text-wrap:ba
 .cartao .marca.stack { font-weight:700 }
 .cartao img { width:7.5rem }
 .cartao em { margin-left:auto; font:400 1.6rem 'Familjen Grotesk Variable',sans-serif; letter-spacing:0 }
-.inicial { border:0; padding-block:6rem 2.5rem }
-.inicial > div { display:flex; flex-direction:column; align-items:center; text-align:center; gap:1.5rem; margin-bottom:3rem }
-.inicial .contato { justify-content:center }
-.inicial h2 { font-size:clamp(1.6rem,3vw,2.4rem); margin:0 }
-footer.inicial small { display:flex; justify-content:center; gap:2rem; margin:0; padding-top:1.5rem; border-top:1px solid #16161a1f }
-footer.inicial small a { text-decoration:none }
 @media (prefers-reduced-motion:no-preference) {
   .pendulo { animation:assenta 3.6s ease-out both }
   .logo strong, .abertura h1, .abertura .botao { animation:sobe .8s .5s ease both }
@@ -108,19 +102,22 @@ footer.inicial small a { text-decoration:none }
 .dock .fotos { padding:0; min-height:20rem }
 .dock .fotos .celular { position:static; width:auto; max-width:100%; border-radius:0; box-shadow:none }
 
-.contato { display:flex; flex-wrap:wrap; gap:.8rem 1rem; align-items:center }
-.botao.vazado { background:none; color:#16161a; box-shadow:inset 0 0 0 1px #16161a }
-.botao.vazado:hover { background:#16161a14 }
-footer { border-top:1px solid #16161a1f; padding-block:6rem 3rem }
-footer h2 { font-size:clamp(2rem,4vw,3.4rem); margin-bottom:2rem }
-footer small { display:block; margin-top:4rem; color:#6a6670 }
-footer small a { text-decoration:underline; text-underline-offset:.2em }
+.rodape { background:#16161a; color:#f4f2ec }
+.faixa { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:2rem; padding-block:2.5rem }
+.faixa .nome { font-size:2.4rem }
+.faixa p { color:#b9b6ae; font-size:.95rem }
+.faixa nav { flex-wrap:wrap; gap:.2rem 1.5rem }
+.chamada { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1rem; font-size:1rem; font-weight:600 }
+.rodape .botao { background:#f4f2ec; color:#16161a; padding:.65rem 1.3rem }
+.rodape .botao:hover { background:#fff }
+.fim { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; border-top:1px solid #f4f2ec26; padding-block:1rem 1.25rem; font-size:.9rem; color:#b9b6ae }
 
 @media (max-width:760px) {
   .largura { width:calc(100% - 3rem) }
   .escolha > div { grid-template-columns:minmax(0,1fr) }
   .cartao { min-height:15rem }
   header { flex-wrap:wrap; row-gap:.5rem }
+  .faixa { flex-direction:column; align-items:flex-start; gap:1.5rem }
   .abertura nav { left:0; justify-content:flex-end }
   nav { gap:1.2rem }
   .bloco { grid-template-columns:1fr; gap:1rem; padding-block:4.5rem }
