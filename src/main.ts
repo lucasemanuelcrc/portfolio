@@ -1,22 +1,29 @@
-for (const cartao of document.querySelectorAll('article')) {
-  const abas = cartao.querySelector<HTMLElement>('.abas')!
-  const imagem = cartao.querySelector<HTMLImageElement>('.foto img')!
+const abas = document.querySelector<HTMLElement>('.abas')
+
+if (abas) {
+  const computador = document.querySelector<HTMLImageElement>('.fotos .computador')
+  const celular = document.querySelector<HTMLImageElement>('.fotos .celular')!
   const botoes = [...abas.querySelectorAll('button')]
   let pedido = 0
 
-  // baixa antes de trocar, para a imagem não piscar
-  const baixar = (src: string) => Object.assign(new Image(), { src }).decode().catch(() => {})
+  // baixa antes de trocar, para a imagem não piscar; imagem escondida na tela atual não é baixada
+  const baixar = (dados: DOMStringMap) => Promise.all([[computador, dados.computador], [celular, dados.celular]]
+    .filter(([img]) => (img as HTMLImageElement | null)?.checkVisibility())
+    .map(([, src]) => Object.assign(new Image(), { src: src as string }).decode().catch(() => {})))
 
   for (const botao of botoes) {
-    const { img, descricao } = botao.dataset as { img: string; descricao: string }
-    botao.addEventListener('pointerenter', () => void baixar(img))
+    botao.addEventListener('pointerenter', () => void baixar(botao.dataset))
     botao.addEventListener('click', async () => {
       for (const b of botoes) b.ariaPressed = String(b === botao)
       const meu = ++pedido
-      await baixar(img)
+      await baixar(botao.dataset)
       if (meu !== pedido) return // já clicaram em outra
-      imagem.src = img
-      imagem.alt = descricao
+      const { computador: grande, celular: pequeno, descricao } = botao.dataset
+      for (const [img, src] of [[computador, grande], [celular, pequeno]] as const) {
+        if (!img) continue
+        img.src = src!
+        img.alt = descricao!
+      }
     })
   }
   abas.hidden = false // sem JavaScript os botões não fariam nada, então ficam escondidos

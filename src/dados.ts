@@ -1,8 +1,22 @@
 // Todo o texto do site fica aqui.
 export const pessoa = {
   nome: 'Prumo',
-  titulo: 'Sistemas para o dia a dia.',
-  apoio: 'Cada um resolve uma coisa. Escolha o que serve para você.',
+  lema: 'Tudo no seu prumo.',
+  apoio: 'Sistemas que nasceram de problemas reais, para pôr as coisas no lugar.',
+  quem: {
+    titulo: 'Começou com uma pergunta: para onde está indo o meu dinheiro?',
+    texto: 'Da resposta veio o primeiro sistema. Depois vieram outros, sempre do mesmo jeito: uma dificuldade do dia a dia que precisava de solução.',
+  },
+  significado: {
+    titulo: 'Menos coisa na cabeça, mais clareza para seguir.',
+    itens: [
+      { titulo: 'Saber', texto: 'quanto ainda pode gastar.' },
+      { titulo: 'Lembrar', texto: 'da ideia que você teve.' },
+      { titulo: 'Começar', texto: 'sabendo por onde.' },
+    ],
+  },
+  intencao: 'Criar ferramentas que a gente usa de verdade, simples de entender, para você se sentir no controle.',
+  escolha: 'Escolha o que você quer resolver.',
   convite: 'Precisa de um sistema?',
   email: 'lucasemanuelcrc@gmail.com',
   github: 'https://github.com/lucasemanuelcrc',
@@ -10,40 +24,38 @@ export const pessoa = {
 
 export type Tela = { id: string; nome: string; descricao: string }
 export type Sistema = {
-  id: 'stash' | 'wallet' | 'stack' | 'dock'
+  id: 'wallet' | 'stash' | 'stack' | 'dock'
   nome: string
   marca: string
+  /** A situação de quem usa: não é depoimento. */
+  dor: string
+  curto: string
   resumo: string
-  nota: string
+  porque: { titulo: string; texto: string }
+  vantagens: { titulo: string; texto: string }[]
   site: string
-  /** Texto do botão principal; sem ele, "Abrir o nome". */
-  botao?: string
-  /** A primeira é a que aparece ao abrir. Cada uma tem uma imagem em public/telas. */
+  botao: string
+  /** A primeira é a que aparece ao abrir. As imagens ficam em public/telas. */
   telas: [Tela, ...Tela[]]
 }
 
+// na ordem em que foram criados
 export const sistemas: Sistema[] = [
-  {
-    id: 'stash',
-    nome: 'Stash',
-    marca: 'stash<i></i>',
-    resumo: 'Uma segunda mente. Você escreve uma frase e ele organiza por assunto e data.',
-    nota: 'Mostra também as contas do Wallet.',
-    site: 'https://app-one-lake-83.vercel.app',
-    telas: [
-      { id: 'mente', nome: 'Mente', descricao: 'Mapa com os pensamentos ligados a áreas como Faculdade, Moto e Casa' },
-      { id: 'hoje', nome: 'Hoje', descricao: 'Datas da semana, uma pergunta do dia e o que ficou esquecido' },
-      { id: 'cofre', nome: 'Cofre', descricao: 'Documentos guardados em pastas' },
-      { id: 'financas', nome: 'Finanças', descricao: 'Quanto ainda dá para gastar no mês e as próximas contas' },
-    ],
-  },
   {
     id: 'wallet',
     nome: 'Wallet',
     marca: 'Wallet<i>.</i>',
-    resumo: 'Contas, cartões e planejamento, para saber quanto ainda dá para gastar no mês.',
-    nota: 'Conversa com o Stash, com a mesma conta.',
+    dor: 'Não sei para onde o dinheiro vai.',
+    curto: 'Cartões, faturas e quanto ainda dá para gastar no mês.',
+    resumo: 'Contas, cartões e planejamento em um só lugar, para saber quanto ainda dá para gastar no mês.',
+    porque: { titulo: 'Três cartões, muitas compras e nenhuma direção.', texto: 'O Wallet nasceu para entender as faturas, ver quanto fica tudo e saber quanto dá para gastar sem faltar.' },
+    vantagens: [
+      { titulo: 'O mês em uma tela', texto: 'Saldo, gastos e quanto sobra por dia.' },
+      { titulo: 'Cartão sem surpresa', texto: 'Faturas e compras parceladas, mês a mês.' },
+      { titulo: 'Aviso antes da cobrança', texto: 'O que será cobrado nos próximos cinco dias.' },
+    ],
     site: 'https://wallet-phi-ivory.vercel.app/',
+    botao: 'Abrir o Wallet',
     telas: [
       { id: 'inicio', nome: 'Início', descricao: 'Saldo geral, últimos lançamentos, metas e cobranças chegando' },
       { id: 'extrato', nome: 'Extrato', descricao: 'Receitas e despesas do mês, separadas por dia' },
@@ -52,12 +64,42 @@ export const sistemas: Sistema[] = [
     ],
   },
   {
+    id: 'stash',
+    nome: 'Stash',
+    marca: 'stash<i>.</i>',
+    dor: 'Tive uma ideia e esqueci.',
+    curto: 'Sua segunda mente: pensamentos, projetos e o que você quer aprender.',
+    resumo: 'Uma segunda mente. Você escreve uma frase, ele organiza por assunto, entende a data e mostra o que está chegando.',
+    porque: { titulo: 'São muitos pensamentos, e alguns escapam.', texto: 'Um projeto que você quer repetir, algo que quer aprender. O Stash é o lugar para guardar antes de esquecer.' },
+    vantagens: [
+      { titulo: 'Escreva do seu jeito', texto: '“Pagar o boleto sexta” já fica guardado com a data.' },
+      { titulo: 'Documentos à mão', texto: 'Fotos e arquivos em pastas, com aviso de validade.' },
+      { titulo: 'Contas no mesmo lugar', texto: 'Mostra o que vem do Wallet, sem alterar nada nele.' },
+    ],
+    site: 'https://app-one-lake-83.vercel.app',
+    botao: 'Abrir o Stash',
+    telas: [
+      { id: 'mente', nome: 'Mente', descricao: 'Mapa com os pensamentos ligados a áreas como Faculdade, Moto e Casa' },
+      { id: 'hoje', nome: 'Hoje', descricao: 'Datas da semana, uma pergunta do dia e o que ficou esquecido' },
+      { id: 'cofre', nome: 'Cofre', descricao: 'Documentos guardados em pastas' },
+      { id: 'financas', nome: 'Finanças', descricao: 'Quanto ainda dá para gastar no mês e as próximas contas' },
+    ],
+  },
+  {
     id: 'stack',
     nome: 'Stack',
-    marca: 'stack<i></i>',
-    resumo: 'Estudo de programação e IA: o que estudar, onde procurar e onde você parou.',
-    nota: 'Trilhas, anotações e projetos de prática.',
+    marca: 'stack<i>_</i>',
+    dor: 'Não sei por onde começar a estudar.',
+    curto: 'O que estudar, onde procurar e onde você parou.',
+    resumo: 'Estudo de desenvolvimento, programação e IA. Mostra o que estudar, onde procurar e guarda onde você parou.',
+    porque: { titulo: 'Por onde começo? O que eu faço? O que eu vejo?', texto: 'O Stack nasceu dessas perguntas, para quem estuda por conta própria.' },
+    vantagens: [
+      { titulo: 'Saiba o que estudar', texto: 'Trilhas prontas, do começo ao avançado, ou as suas.' },
+      { titulo: 'Volte de onde parou', texto: 'O próximo passo e a sua nota aparecem ao abrir.' },
+      { titulo: 'Código junto', texto: 'Anotações com trechos de código, links e projetos de prática.' },
+    ],
     site: 'https://stack-ten-gray.vercel.app',
+    botao: 'Abrir o Stack',
     telas: [
       { id: 'hoje', nome: 'Hoje', descricao: 'Próximo passo da trilha, a nota de onde parou e o caminho já percorrido' },
       { id: 'trilhas', nome: 'Trilhas', descricao: 'Trilhas em andamento, com os passos ligados por um caminho' },
@@ -68,9 +110,16 @@ export const sistemas: Sistema[] = [
   {
     id: 'dock',
     nome: 'Dock',
-    marca: '<img src="/dock.svg" width="404" height="92" alt="Dock">',
+    marca: '<img src="/dock-escuro.svg" width="404" height="92" alt="Dock">',
+    dor: 'Fico voltando ao app para responder.',
+    curto: 'Uma ilha no Windows que traz até você o que o Claude Code precisa.',
     resumo: 'Uma ilha para Windows que mostra quando o Claude Code precisa de você: perguntas, permissões e avisos de término.',
-    nota: 'Só o seu clique aprova. Também guarda arquivos e textos copiados.',
+    porque: { titulo: 'Uma mão na roda para quem está fazendo outra coisa.', texto: 'A pergunta aparece na ilha e você responde dali, sem trocar de janela.' },
+    vantagens: [
+      { titulo: 'Só o seu clique aprova', texto: 'Sem resposta, o pedido volta para o app.' },
+      { titulo: 'Prateleira de arquivos', texto: 'Arraste para a ilha e arraste de volta para onde quiser.' },
+      { titulo: 'O que você copiou', texto: 'Os últimos textos copiados, só na memória.' },
+    ],
     site: 'https://github.com/lucasemanuelcrc/dock/releases/tag/v0.1.0',
     botao: 'Baixar para Windows',
     telas: [
