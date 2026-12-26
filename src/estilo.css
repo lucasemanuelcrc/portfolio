@@ -72,3 +72,31 @@ h3 { font-size:1.3rem; font-weight:600; margin-bottom:.25rem; color:#f2f4fb }
   .botao { width:100%; justify-content:center }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+
+/* computador: texto de um lado, tela do outro; cada sistema cabe inteiro na janela */
+@media (min-width:901px) {
+  .largura, .app .largura { width:min(1200px,100% - 7rem) }
+  .intro { display:block; padding:clamp(2.5rem,4.5vw,4.5rem) 0 clamp(3rem,4.5vw,4.5rem) }
+  h1 { font-size:clamp(3.25rem,5.4vw,5.25rem); max-width:15ch }
+  .intro p { max-width:none; padding:0; margin-top:1.25rem; font-size:1.35rem }
+  .app { padding:clamp(3rem,4.4vw,4.5rem) 0; border-radius:2.5rem }
+  .app .largura { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,8fr); grid-template-rows:auto auto auto 1fr; column-gap:clamp(2.5rem,4.5vw,4.5rem);
+    grid-template-areas:'topo abas' 'topo telas' 'lista telas' 'acoes telas' }
+  .topo { grid-area:topo; display:block }
+  .topo h2 { font-size:clamp(3.5rem,5.6vw,5.25rem) }
+  .topo p { font-size:1.25rem; line-height:1.4; margin-top:1.25rem; max-width:none }
+  .abas { grid-area:abas; margin:0 }
+  .abas button { min-height:2.5rem; padding:0 1.1rem }
+  .telas { grid-area:telas; margin:1.25rem 0 0; padding:0 }
+  .telas .celular { display:none }
+  .telas img { border-radius:1rem }
+  .app ul { grid-area:lista; grid-template-columns:1fr; gap:1rem; margin-top:1.75rem }
+  .app li { font-size:1.05rem; line-height:1.4 }
+  h3 { font-size:1.125rem; margin:0 }
+  .app .acoes { grid-area:acoes; align-self:end; margin-top:2rem; gap:.9rem 1.5rem }
+  .app .acoes small { width:100%; margin:0; font-size:.95rem }
+  .app .botao { min-height:3rem }
+  .contato { display:flex; justify-content:space-between; align-items:end; gap:3rem; padding:5.5rem 0 }
+  .contato h2 { font-size:clamp(2.25rem,3.8vw,3.5rem) }
+  .contato .acoes { margin:0 }
+}
