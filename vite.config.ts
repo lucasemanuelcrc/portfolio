@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 import { sistemas } from './src/dados.ts'
 import { pagina } from './src/pagina.ts'
 
-const paginas = ['index', ...sistemas.map(s => s.id)]
+const paginas = ['index', 'sobre', ...sistemas.map(s => s.id)]
 
 export default defineConfig({
   plugins: [{

@@ -1,8 +1,7 @@
 // Todo o texto do site fica aqui.
 export const pessoa = {
-  nome: 'Prumo',
+  nome: 'prumo',
   lema: 'Tudo no seu prumo.',
-  apoio: 'Sistemas que nasceram de problemas reais, para pôr as coisas no lugar.',
   quem: {
     titulo: 'Começou com uma pergunta: para onde está indo o meu dinheiro?',
     texto: 'Da resposta veio o primeiro sistema. Depois vieram outros, sempre do mesmo jeito: uma dificuldade do dia a dia que precisava de solução.',
@@ -16,7 +15,7 @@ export const pessoa = {
     ],
   },
   intencao: 'Criar ferramentas que a gente usa de verdade, simples de entender, para você se sentir no controle.',
-  escolha: 'Escolha o que você quer resolver.',
+  escolha: 'O que você quer resolver?',
   convite: 'Precisa de um sistema?',
   email: 'lucasemanuelcrc@gmail.com',
   github: 'https://github.com/lucasemanuelcrc',
@@ -46,7 +45,7 @@ export const sistemas: Sistema[] = [
     nome: 'Wallet',
     marca: 'Wallet<i>.</i>',
     dor: 'Não sei para onde o dinheiro vai.',
-    curto: 'Cartões, faturas e quanto ainda dá para gastar no mês.',
+    curto: 'Cartões, faturas e o quanto dá para gastar.',
     resumo: 'Contas, cartões e planejamento em um só lugar, para saber quanto ainda dá para gastar no mês.',
     porque: { titulo: 'Três cartões, muitas compras e nenhuma direção.', texto: 'O Wallet nasceu para entender as faturas, ver quanto fica tudo e saber quanto dá para gastar sem faltar.' },
     vantagens: [
@@ -68,7 +67,7 @@ export const sistemas: Sistema[] = [
     nome: 'Stash',
     marca: 'stash<i>.</i>',
     dor: 'Tive uma ideia e esqueci.',
-    curto: 'Sua segunda mente: pensamentos, projetos e o que você quer aprender.',
+    curto: 'Sua segunda mente.',
     resumo: 'Uma segunda mente. Você escreve uma frase, ele organiza por assunto, entende a data e mostra o que está chegando.',
     porque: { titulo: 'São muitos pensamentos, e alguns escapam.', texto: 'Um projeto que você quer repetir, algo que quer aprender. O Stash é o lugar para guardar antes de esquecer.' },
     vantagens: [
@@ -90,7 +89,7 @@ export const sistemas: Sistema[] = [
     nome: 'Stack',
     marca: 'stack<i>_</i>',
     dor: 'Não sei por onde começar a estudar.',
-    curto: 'O que estudar, onde procurar e onde você parou.',
+    curto: 'O que estudar e onde você parou.',
     resumo: 'Estudo de desenvolvimento, programação e IA. Mostra o que estudar, onde procurar e guarda onde você parou.',
     porque: { titulo: 'Por onde começo? O que eu faço? O que eu vejo?', texto: 'O Stack nasceu dessas perguntas, para quem estuda por conta própria.' },
     vantagens: [
@@ -112,7 +111,7 @@ export const sistemas: Sistema[] = [
     nome: 'Dock',
     marca: '<img src="/dock-escuro.svg" width="404" height="92" alt="Dock">',
     dor: 'Fico voltando ao app para responder.',
-    curto: 'Uma ilha no Windows que traz até você o que o Claude Code precisa.',
+    curto: 'Uma ilha no Windows para o Claude Code.',
     resumo: 'Uma ilha para Windows que mostra quando o Claude Code precisa de você: perguntas, permissões e avisos de término.',
     porque: { titulo: 'Uma mão na roda para quem está fazendo outra coisa.', texto: 'A pergunta aparece na ilha e você responde dali, sem trocar de janela.' },
     vantagens: [
