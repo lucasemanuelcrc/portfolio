@@ -119,7 +119,7 @@ export const sistemas: Sistema[] = [
       { titulo: 'Prateleira de arquivos', texto: 'Arraste para a ilha e arraste de volta para onde quiser.' },
       { titulo: 'O que você copiou', texto: 'Os últimos textos copiados, só na memória.' },
     ],
-    site: 'https://github.com/lucasemanuelcrc/dock/releases/tag/v0.1.0',
+    site: 'https://github.com/lucasemanuelcrc/dock/releases/tag/v0.2.0',
     botao: 'Baixar para Windows',
     telas: [
       { id: 'pergunta', nome: 'Pergunta', descricao: 'A ilha aberta com uma pergunta do Claude Code e duas opções de resposta' },
