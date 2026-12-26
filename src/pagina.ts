@@ -1,14 +1,17 @@
 import { pessoa, sistemas, type Sistema } from './dados.ts'
 
-const cartao = ({ id, nome, marca, resumo, nota, site, telas }: Sistema) => `
+// o Dock é uma ilha de computador; os outros mostram a tela do celular
+const imagem = (id: Sistema['id'], tela: string) => `/telas/${id}-${tela}${id === 'dock' ? '' : '-celular'}.webp`
+
+const cartao = ({ id, nome, marca, resumo, nota, site, botao, telas }: Sistema) => `
 <article class="${id}" id="${id}" aria-labelledby="nome-${id}">
   <h2 id="nome-${id}">${marca}</h2>
   <p>${resumo}<small>${nota}</small></p>
-  <div class="acoes"><a class="botao" href="${site}" target="_blank" rel="noreferrer">Abrir o ${nome}</a></div>
+  <div class="acoes"><a class="botao" href="${site}" target="_blank" rel="noreferrer">${botao ?? `Abrir o ${nome}`}</a></div>
   <div class="abas" role="group" aria-label="Telas do ${nome}" hidden>
-    ${telas.map((t, i) => `<button type="button" data-tela="${id}-${t.id}" data-descricao="${t.descricao}" aria-pressed="${i === 0}">${t.nome}</button>`).join('')}
+    ${telas.map((t, i) => `<button type="button" data-img="${imagem(id, t.id)}" data-descricao="${t.descricao}" aria-pressed="${i === 0}">${t.nome}</button>`).join('')}
   </div>
-  <div class="foto"><img src="/telas/${id}-${telas[0].id}-celular.webp" width="780" height="1688" alt="${telas[0].descricao}"></div>
+  <div class="foto"><img src="${imagem(id, telas[0].id)}" alt="${telas[0].descricao}"></div>
 </article>`
 
 export const pagina = () => `
