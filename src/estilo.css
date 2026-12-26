@@ -1,0 +1,74 @@
+@import '@fontsource-variable/familjen-grotesk';
+@import '@fontsource/young-serif/latin-400.css';
+@import '@fontsource/fraunces/latin-300-italic.css';
+
+* { box-sizing:border-box; margin:0 }
+html { scroll-behavior:smooth }
+body { font:1.125rem/1.5 'Familjen Grotesk Variable',system-ui,sans-serif; color:#14182a; background:#e9ecf5; -webkit-font-smoothing:antialiased }
+a { color:inherit; text-underline-offset:.2em }
+a:hover { text-decoration-thickness:2px }
+:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+img { display:block; height:auto }
+.largura { width:min(1360px,100% - 8rem); margin-inline:auto }
+
+header { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.5rem 0 }
+header b { font-size:1.25rem }
+nav { display:flex; gap:2rem }
+nav a { padding:.6rem 0; text-decoration:none }
+nav a:hover { text-decoration:underline }
+.intro { display:grid; grid-template-columns:1fr auto; gap:2rem 4rem; align-items:end; padding:clamp(3rem,7vw,6.5rem) 0 clamp(3rem,5vw,4.5rem) }
+h1 { font-size:clamp(2.75rem,7.6vw,7.5rem); line-height:.98; letter-spacing:-.04em; font-weight:600; max-width:12ch; text-wrap:balance }
+.intro p { font-size:clamp(1.2rem,1.7vw,1.5rem); line-height:1.35; max-width:17ch; padding-bottom:.6rem; color:#4a5170 }
+
+.app { color:#f2f4fb; padding:clamp(3.5rem,6vw,6rem) 0; border-radius:clamp(1.75rem,3.4vw,3.5rem); margin:0 1.25rem 1.25rem; scroll-margin-top:1.25rem }
+.app .largura { width:min(1360px,100% - 5.5rem) }
+.stash { --destaque:#c9d4ff; --apagado:#b0b6c2; background:radial-gradient(50rem 36rem at 0 0,#363a49,transparent 70%),radial-gradient(50rem 36rem at 100% 100%,#46343f,transparent 70%),#0b0c0e }
+.wallet { --destaque:#ffcb47; --apagado:#a3b1d6; background:radial-gradient(60rem 40rem at 90% 0,#1e3474,transparent 68%),#0a1128 }
+.topo { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem 4rem; align-items:end }
+.topo h2 { font-weight:400; line-height:1; font-size:clamp(3.75rem,8.5vw,8rem) }
+.topo p { font-size:clamp(1.2rem,1.7vw,1.55rem); line-height:1.35; max-width:32ch; justify-self:end }
+.stash h2 { font-family:Fraunces,serif; font-style:italic; font-weight:300; letter-spacing:-.03em }
+.wallet h2 { font-family:'Young Serif',serif; letter-spacing:-.02em }
+h2 i { color:var(--destaque) }
+.stash h2 i { display:inline-block; width:.2em; height:.19em; margin-left:.06em; border-radius:52% 48% 60% 40%/46% 58% 42% 54%; background:linear-gradient(135deg,#c9d4ff,#ffc7ec) }
+
+.abas { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:clamp(2rem,4vw,3.5rem) }
+.abas[hidden] { display:none }
+.abas button { min-height:2.75rem; padding:0 1.25rem; border:1px solid #ffffff2e; border-radius:99px; background:none; color:var(--apagado); font:inherit; font-size:1rem; cursor:pointer }
+.abas button:hover { color:#f2f4fb; border-color:#ffffff73 }
+.abas button[aria-pressed=true] { background:#f2f4fb; border-color:#f2f4fb; color:#0b0c14; font-weight:600 }
+.telas { position:relative; margin:1.5rem 0 clamp(3.5rem,6vw,5.5rem); padding-right:8% }
+.telas img { width:100%; outline:1px solid #ffffff26; border-radius:clamp(.6rem,1.3vw,1.25rem) }
+.telas .celular { position:absolute; right:0; bottom:-3%; width:19%; border-radius:clamp(.9rem,2vw,2rem); box-shadow:-1.5rem 0 3.5rem -.5rem #000a }
+
+ul { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:2rem 3.5rem }
+li { color:var(--apagado) }
+h3 { font-size:1.3rem; font-weight:600; margin-bottom:.25rem; color:#f2f4fb }
+.acoes { display:flex; flex-wrap:wrap; gap:1rem 1.75rem; align-items:center; margin-top:clamp(2.25rem,3.6vw,3.5rem) }
+.acoes small { color:var(--apagado); font-size:1rem; margin-left:auto }
+.botao { display:inline-flex; align-items:center; min-height:3.25rem; padding:0 1.75rem; border-radius:99px; font-weight:600; text-decoration:none; background:var(--destaque); color:#0b0c14 }
+.botao:hover { background:color-mix(in srgb,var(--destaque) 82%,#fff) }
+
+.contato { padding:clamp(4.5rem,9vw,8.5rem) 0 clamp(3rem,6vw,6rem) }
+.contato h2 { font-size:clamp(2.25rem,5.4vw,5rem); font-weight:600; line-height:1.02; letter-spacing:-.035em; max-width:16ch; text-wrap:balance }
+.contato .botao { background:#14182a; color:#fff }
+.contato .botao:hover { background:#2a3154 }
+
+@media (max-width:900px) {
+  .largura { width:calc(100% - 3rem) }
+  .app { margin:0 .5rem .75rem }
+  .app .largura { width:calc(100% - 2.5rem) }
+  .intro, .topo { grid-template-columns:1fr }
+  .topo p { justify-self:start }
+  ul { grid-template-columns:1fr; gap:1.5rem }
+  .acoes small { margin-left:0; width:100% }
+}
+@media (max-width:640px) {
+  nav { gap:1.1rem } header b { font-size:1.05rem } nav a { font-size:1rem }
+  .intro p { max-width:none }
+  .telas { padding:0; margin-bottom:2.75rem }
+  .telas .computador { display:none }
+  .telas .celular { position:static; width:min(17rem,80%); margin:auto; box-shadow:none; border-radius:1.75rem }
+  .botao { width:100%; justify-content:center }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
