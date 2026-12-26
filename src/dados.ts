@@ -1,8 +1,8 @@
 // Todo o texto do site fica aqui.
 export const pessoa = {
-  nome: 'Lucas Emanuel',
-  titulo: 'Construo sistemas para o dia a dia.',
-  apoio: 'Estes são dois que fiz do início ao fim.',
+  nome: 'Prumo',
+  titulo: 'Um ecossistema para o dia a dia.',
+  apoio: 'Stash e Wallet são o começo do nosso ecossistema, e já funcionam com a mesma conta.',
   convite: 'Precisa de um sistema para o seu dia a dia?',
   email: 'lucasemanuelcrc@gmail.com',
   github: 'https://github.com/lucasemanuelcrc',

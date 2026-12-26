@@ -100,3 +100,5 @@ h3 { font-size:1.3rem; font-weight:600; margin-bottom:.25rem; color:#f2f4fb }
   .contato h2 { font-size:clamp(2.25rem,3.8vw,3.5rem) }
   .contato .acoes { margin:0 }
 }
+
+header b { font:italic 300 2rem/1 Fraunces,serif; letter-spacing:-.02em }
