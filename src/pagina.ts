@@ -40,7 +40,6 @@ const inicio = () => `
 <section class="abre largura">
 <h1>Sistemas que põem em ordem o seu <em>dinheiro</em>, suas <em>ideias</em> e seus <em>estudos</em>.</h1>
 <div class="palco"><div class="fio" aria-hidden="true"></div>${sistemas.map(s => `<a class="coisa" href="#resolver" data-area="${s.id}"><q>${s.inicio.fala}</q><span class="mono">→ ${s.inicio.resposta}</span></a>`).join('')}</div>
-<button type="button" class="rep" hidden>Bagunçar de novo</button>
 </section>
 <section class="secao largura" id="resolver"><p class="mono">experimente</p><h2>${pessoa.escolha}</h2>
 <div class="areas" role="group" aria-label="Escolha o assunto" hidden>${sistemas.map(s => `<button type="button" data-area="${s.id}">${s.inicio.area}</button>`).join('')}</div>

@@ -14,12 +14,11 @@
 .coisa:nth-child(odd)::before { left:auto; right:100% }
 .coisa q { display:block; font-size:1.2rem; font-weight:600 }
 .coisa span { display:block; margin-top:.2rem }
-.rep { align-self:center; margin-top:1rem; border:0; background:none; font:inherit; font-size:.95rem; color:var(--a); text-decoration:underline; text-underline-offset:.3em; cursor:pointer }
 
 .secao { min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding-block:4rem }
 .secao h2 { font-size:clamp(2rem,4.2vw,3.4rem); margin:.8rem 0 2rem }
 .areas { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:2rem }
-.areas[hidden], .painel[hidden], .rep[hidden] { display:none }
+.areas[hidden], .painel[hidden] { display:none }
 .areas button { border:1px solid var(--b); background:#fff; border-radius:99px; padding:.7rem 1.3rem; font:inherit; color:inherit; cursor:pointer }
 .areas button[aria-pressed=true] { background:var(--t); border-color:var(--t); color:#fff; font-weight:600 }
 .painel { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:3rem; align-items:center; margin-bottom:2rem }
@@ -50,7 +49,6 @@
   .palco::after { content:''; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg,transparent,var(--laser),transparent); box-shadow:0 0 16px var(--laser); opacity:0; pointer-events:none; animation:varre 2.6s 1.4s ease-in-out both }
   .tela img { animation:nitido .8s ease }
 }
-@media (prefers-reduced-motion:reduce) { .nivel .rep { display:none } }
 @keyframes desce { from { scale:1 0; opacity:0 } }
 @keyframes foca { from { filter:blur(7px); opacity:.3; translate:var(--x) var(--y); rotate:var(--r) } }
 @keyframes surge { from { opacity:0 } }

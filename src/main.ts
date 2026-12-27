@@ -38,16 +38,11 @@ if (areas) {
     for (const b of botoes) b.ariaPressed = String(b.dataset.area === id)
     for (const p of paineis) p.hidden = p.dataset.painel !== id
   }
-  const rep = document.querySelector<HTMLButtonElement>('.rep')!
-  // um ouvinte só: os cartões são recriados ao bagunçar de novo
+  // os cartões da abertura e os botões de assunto
   document.addEventListener('click', e => {
     const alvo = (e.target as Element).closest<HTMLElement>('[data-area]')
     if (alvo) ver(alvo.dataset.area!)
   })
-  rep.addEventListener('click', () => {
-    const palco = document.querySelector('.palco')!
-    palco.replaceWith(palco.cloneNode(true))
-  })
   ver(botoes[0]!.dataset.area!)
-  areas.hidden = rep.hidden = false
+  areas.hidden = false
 }
