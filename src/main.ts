@@ -47,4 +47,23 @@ if (areas) {
   document.querySelector('.paineis')!.classList.add('empilhados')
   ver(botoes[0]!.dataset.area!)
   areas.hidden = false
+
+  // troca sozinho enquanto a seção está na tela; um clique segura a escolha por mais tempo
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const VEZ = 5000, DEPOIS_DO_CLIQUE = 15000
+    const secao = areas.closest('section')!
+    let espera = Date.now() + VEZ
+    let visivel = false
+    const segurar = (ms: number) => { espera = Math.max(espera, Date.now() + ms) }
+    new IntersectionObserver(([e]) => { visivel = e!.isIntersecting; segurar(VEZ) }, { threshold: .4 }).observe(secao)
+    document.addEventListener('click', e => { if ((e.target as Element).closest('[data-area]')) segurar(DEPOIS_DO_CLIQUE) })
+    for (const evento of ['pointermove', 'pointerdown', 'keydown']) secao.addEventListener(evento, () => segurar(VEZ))
+    setInterval(() => {
+      // quem navega pelo teclado não perde o lugar
+      if (Date.now() < espera || !visivel || document.hidden || secao.querySelector(':focus-visible')) return
+      const atual = botoes.findIndex(b => b.ariaPressed === 'true')
+      ver(botoes[(atual + 1) % botoes.length]!.dataset.area!)
+      espera = Date.now() + VEZ
+    }, 250)
+  }
 }
