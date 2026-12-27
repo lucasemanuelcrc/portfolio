@@ -29,7 +29,9 @@
 .tela { border-left:2px solid var(--laser); padding-left:1.5rem; box-shadow:-12px 0 24px -16px var(--laser) }
 .tela img { width:100%; border-radius:1rem; box-shadow:0 30px 60px -35px #0b141066 }
 .tela.dock img { width:auto; box-shadow:none; margin:auto }
-.tela.garagem img { width:auto; max-height:34rem; margin:auto }
+.tela.garagem { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.9rem; align-items:start; padding-bottom:2rem }
+.tela.garagem img { width:100%; max-height:none }
+.tela.garagem img:nth-child(even) { translate:0 2rem }
 
 .pq { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--b); border:1px solid var(--b) }
 .pq li { background:#fff; padding:2.2rem 1.8rem }
@@ -66,5 +68,6 @@
   .painel { grid-template-columns:1fr; gap:2rem }
   .tela { padding-left:.9rem }
   .tela img { width:auto; max-height:32rem; margin:auto }
+  .tela.garagem { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .pq { grid-template-columns:1fr }
 }

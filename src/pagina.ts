@@ -31,7 +31,10 @@ const painel = ({ id, nome, site, botao, telas, inicio: { antes, depois } }: Sis
 <div class="painel" data-painel="${id}"><div>
 <p class="mono">antes</p><p class="antes">${antes}</p><p class="mono">no prumo</p><p class="depois">${depois}</p>
 <a class="botao" href="${site}" ${externo}>${botao}</a><a class="saber" href="/${id}.html">Saber mais sobre ${id === 'garagem' ? 'a' : 'o'} ${nome}</a></div>
-<div class="tela ${id}"><picture>${!temComputador(id) ? '' : `<source media="(max-width:760px)" srcset="${imagem(id, telas[0].id, 'celular')}">`}<img src="${imagem(id, telas[0].id, 'computador')}" alt="${telas[0].descricao}" loading="lazy"></picture></div></div>`
+<div class="tela ${id}">${id === 'garagem'
+  // um app de celular sozinho deixa o espaço vazio: mostra todas as telas
+  ? telas.map(t => `<img src="${imagem(id, t.id, 'celular')}" alt="${t.descricao}" loading="lazy">`).join('')
+  : `<picture>${!temComputador(id) ? '' : `<source media="(max-width:760px)" srcset="${imagem(id, telas[0].id, 'celular')}">`}<img src="${imagem(id, telas[0].id, 'computador')}" alt="${telas[0].descricao}" loading="lazy"></picture>`}</div></div>`
 
 const inicio = () => `
 <div class="nivel">
