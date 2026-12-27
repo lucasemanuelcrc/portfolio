@@ -1,15 +1,6 @@
 /* página inicial: "do torto ao prumo" */
-@import '@fontsource-variable/sora';
-@import '@fontsource-variable/jetbrains-mono';
-
-body { background:#fbfcfb }
-.nivel { --t:#0b1410; --a:#56635c; --verde:#047a4e; --laser:#10c97f; --b:#0b14101c; color:var(--t); font-family:'Sora Variable',system-ui,sans-serif; overflow-x:clip;
-  background-image:radial-gradient(#047a4e1f 1.2px,transparent 1.6px); background-size:26px 26px }
-.nivel .nome { font-family:'Familjen Grotesk Variable',sans-serif }
-.nivel header nav a { color:var(--a); opacity:1 }
-.nivel header nav a:hover { color:var(--t) }
+.nivel { overflow-x:clip }
 .mono { font:.75rem/1.55 'JetBrains Mono Variable',monospace; color:var(--verde) }
-.nivel h1, .nivel h2 { letter-spacing:-.045em }
 
 .abre { min-height:calc(100svh - 5.5rem); display:flex; flex-direction:column; text-align:center; padding-bottom:2rem }
 .abre h1 { font-size:clamp(2rem,4.2vw,3.7rem); max-width:19ch; margin:1.5rem auto 0 }
@@ -36,20 +27,15 @@ body { background:#fbfcfb }
 .depois { font-size:1.5rem; font-weight:600; line-height:1.3; letter-spacing:-.02em; margin:.3rem 0 1.6rem }
 .antes + .mono { margin-top:1.4rem }
 .saber { display:block; margin-top:1rem; font-size:.95rem; color:var(--a); text-decoration:underline; text-underline-offset:.3em }
-.nivel .botao { background:var(--t); color:#fff }
 .tela { border-left:2px solid var(--laser); padding-left:1.5rem; box-shadow:-12px 0 24px -16px var(--laser) }
 .tela img { width:100%; border-radius:1rem; box-shadow:0 30px 60px -35px #0b141066 }
-.tela.dock img { width:auto; border-radius:0; box-shadow:none; margin:auto }
+.tela.dock img { width:auto; box-shadow:none; margin:auto }
 
 .pq { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--b); border:1px solid var(--b) }
 .pq li { background:#fff; padding:2.2rem 1.8rem }
 .pq h3 { font-size:1.5rem; letter-spacing:-.02em; margin:.8rem 0 .5rem }
 .pq p { color:var(--a) }
 .lema { text-align:center; font-size:clamp(2.4rem,6vw,5rem); font-weight:600; letter-spacing:-.045em; line-height:1.1; margin-top:5rem }
-
-.nivel .rodape { background:#fff; color:var(--t); border-top:2px solid var(--laser) }
-.nivel .rodape p, .nivel .fim { color:var(--a) }
-.nivel .fim { border-color:var(--b) }
 
 @media (prefers-reduced-motion:no-preference) {
   .fio { animation:desce 1.3s .4s cubic-bezier(.3,.7,.2,1) both }
