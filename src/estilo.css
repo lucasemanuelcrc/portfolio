@@ -8,7 +8,8 @@
 :root { --t:#0b1410; --a:#56635c; --verde:#047a4e; --laser:#10c97f; --b:#0b14101c }
 
 * { box-sizing:border-box; margin:0; padding:0 }
-html { scroll-behavior:smooth }
+html { scroll-behavior:smooth; scrollbar-width:none }
+html::-webkit-scrollbar { display:none }
 body { font:1.125rem/1.55 'Sora Variable',system-ui,sans-serif; background:#fbfcfb radial-gradient(#047a4e1f 1.2px,transparent 1.6px) 0 0/26px 26px; color:var(--t); -webkit-font-smoothing:antialiased }
 a { color:inherit; text-decoration:none }
 :focus-visible { outline:2px solid currentColor; outline-offset:4px }
