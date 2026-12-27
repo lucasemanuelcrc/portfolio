@@ -34,9 +34,19 @@ const areas = document.querySelector<HTMLElement>('.areas')
 if (areas) {
   const botoes = [...areas.querySelectorAll('button')]
   const paineis = [...document.querySelectorAll<HTMLElement>('.painel')]
+  // o fundo escuro é um só e desliza até o botão escolhido
+  const pilula = document.createElement('span')
+  pilula.className = 'pilula'
+  areas.prepend(pilula)
+  const mover = () => {
+    const b = botoes.find(b => b.ariaPressed === 'true')
+    if (!b?.offsetWidth) return
+    Object.assign(pilula.style, { translate: `${b.offsetLeft}px ${b.offsetTop}px`, width: `${b.offsetWidth}px`, height: `${b.offsetHeight}px` })
+  }
   const ver = (id: string) => {
     for (const b of botoes) b.ariaPressed = String(b.dataset.area === id)
     for (const p of paineis) p.hidden = p.dataset.painel !== id
+    mover()
   }
   // os cartões da abertura e os botões de assunto
   document.addEventListener('click', e => {
@@ -47,6 +57,10 @@ if (areas) {
   document.querySelector('.paineis')!.classList.add('empilhados')
   ver(botoes[0]!.dataset.area!)
   areas.hidden = false
+  // reposiciona quando a janela ou a fonte mudam o tamanho dos botões; só depois passa a animar
+  const tamanhos = new ResizeObserver(mover)
+  for (const el of [areas, ...botoes]) tamanhos.observe(el)
+  requestAnimationFrame(() => requestAnimationFrame(() => pilula.classList.add('anima')))
 
   // troca sozinho enquanto a seção está na tela; um clique segura a escolha por mais tempo
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
