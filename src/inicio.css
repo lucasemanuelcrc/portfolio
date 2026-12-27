@@ -18,20 +18,27 @@
 .secao { min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding-block:4rem }
 .secao h2 { font-size:clamp(2rem,4.2vw,3.4rem); margin:.8rem 0 2rem }
 .areas { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:2rem }
-.areas[hidden], .painel[hidden] { display:none }
+.areas[hidden] { display:none }
+.empilhados { display:grid }
+.empilhados .painel { grid-area:1/1 }
+.empilhados .painel[hidden] { display:grid; visibility:hidden }
 .areas button { border:1px solid var(--b); background:#fff; border-radius:99px; padding:.7rem 1.3rem; font:inherit; color:inherit; cursor:pointer }
-.areas button[aria-pressed=true] { background:var(--t); border-color:var(--t); color:#fff; font-weight:600 }
+.areas button[aria-pressed=true] { background:var(--t); border-color:var(--t); color:#fff }
 .painel { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:3rem; align-items:center; margin-bottom:2rem }
 .antes { color:var(--a) }
 .depois { font-size:1.5rem; font-weight:600; line-height:1.3; letter-spacing:-.02em; margin:.3rem 0 1.6rem }
 .antes + .mono { margin-top:1.4rem }
 .saber { display:block; margin-top:1rem; font-size:.95rem; color:var(--a); text-decoration:underline; text-underline-offset:.3em }
 .tela { border-left:2px solid var(--laser); padding-left:1.5rem; box-shadow:-12px 0 24px -16px var(--laser) }
-.tela img { width:100%; border-radius:1rem; box-shadow:0 30px 60px -35px #0b141066 }
-.tela.dock img { width:auto; box-shadow:none; margin:auto }
-.tela.garagem { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.9rem; align-items:start; padding-bottom:2rem }
-.tela.garagem img { width:100%; max-height:none }
-.tela.garagem img:nth-child(even) { translate:0 2rem }
+/* a área da tela tem sempre o formato das telas de site; o que for menor fica centralizado nela */
+.quadro { position:relative; aspect-ratio:16/10 }
+.quadro img { position:absolute; inset:0; margin:auto; max-width:100%; max-height:100%; border-radius:1rem; box-shadow:0 30px 60px -35px #0b141066 }
+.tela.dock img { box-shadow:none }
+.tela .quadro img[src*='/dock-'] { border-radius:5.5% / 10.7% }
+.tela.garagem .quadro { display:flex; justify-content:center; align-items:center; gap:.9rem }
+.tela.garagem img { position:static; margin:0; min-width:0; max-width:calc(25% - .7rem); max-height:88% }
+.tela.garagem img:nth-child(odd) { translate:0 -5% }
+.tela.garagem img:nth-child(even) { translate:0 5% }
 
 .pq { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--b); border:1px solid var(--b) }
 .pq li { background:#fff; padding:2.2rem 1.8rem }
@@ -51,7 +58,7 @@
   .coisa span { animation:surge .5s calc(var(--d) + .9s) both }
   /* o feixe que passa e põe tudo em foco */
   .palco::after { content:''; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg,transparent,var(--laser),transparent); box-shadow:0 0 16px var(--laser); opacity:0; pointer-events:none; animation:varre 2.6s 1.4s ease-in-out both }
-  .tela img { animation:nitido .8s ease }
+  .painel:not([hidden]) .tela img { animation:nitido .8s ease }
 }
 @keyframes desce { from { scale:1 0; opacity:0 } }
 @keyframes foca { from { filter:blur(7px); opacity:.3; translate:var(--x) var(--y); rotate:var(--r) } }
@@ -67,7 +74,9 @@
   .coisa::before, .coisa:nth-child(odd)::before { left:auto; right:100%; width:1.6rem }
   .painel { grid-template-columns:1fr; gap:2rem }
   .tela { padding-left:.9rem }
-  .tela img { width:auto; max-height:32rem; margin:auto }
-  .tela.garagem { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .quadro { aspect-ratio:auto; height:30rem }
+  .tela.garagem .quadro { display:grid; grid-template:repeat(2,minmax(0,1fr)) / repeat(2,minmax(0,1fr)); place-items:center }
+  .tela.garagem img { max-width:100%; max-height:100%; height:100%; width:auto }
+  .tela.garagem img:nth-child(n) { translate:none }
   .pq { grid-template-columns:1fr }
 }

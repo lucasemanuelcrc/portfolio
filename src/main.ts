@@ -43,6 +43,8 @@ if (areas) {
     const alvo = (e.target as Element).closest<HTMLElement>('[data-area]')
     if (alvo) ver(alvo.dataset.area!)
   })
+  // um painel em cima do outro: a altura é a do maior, e nada se mexe ao trocar
+  document.querySelector('.paineis')!.classList.add('empilhados')
   ver(botoes[0]!.dataset.area!)
   areas.hidden = false
 }

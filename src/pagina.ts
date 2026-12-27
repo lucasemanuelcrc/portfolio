@@ -31,10 +31,10 @@ const painel = ({ id, nome, site, botao, telas, inicio: { antes, depois } }: Sis
 <div class="painel" data-painel="${id}"><div>
 <p class="mono">antes</p><p class="antes">${antes}</p><p class="mono">no prumo</p><p class="depois">${depois}</p>
 <a class="botao" href="${site}" ${externo}>${botao}</a><a class="saber" href="/${id}.html">Saber mais sobre ${id === 'garagem' ? 'a' : 'o'} ${nome}</a></div>
-<div class="tela ${id}">${id === 'garagem'
+<div class="tela ${id}"><div class="quadro">${id === 'garagem'
   // um app de celular sozinho deixa o espaço vazio: mostra todas as telas
   ? telas.map(t => `<img src="${imagem(id, t.id, 'celular')}" alt="${t.descricao}" loading="lazy">`).join('')
-  : `<picture>${!temComputador(id) ? '' : `<source media="(max-width:760px)" srcset="${imagem(id, telas[0].id, 'celular')}">`}<img src="${imagem(id, telas[0].id, 'computador')}" alt="${telas[0].descricao}" loading="lazy"></picture>`}</div></div>`
+  : `<picture>${!temComputador(id) ? '' : `<source media="(max-width:760px)" srcset="${imagem(id, telas[0].id, 'celular')}">`}<img src="${imagem(id, telas[0].id, 'computador')}" alt="${telas[0].descricao}" loading="lazy"></picture>`}</div></div></div>`
 
 const inicio = () => `
 <div class="nivel">
@@ -46,7 +46,7 @@ const inicio = () => `
 </section>
 <section class="secao largura" id="resolver"><p class="mono">experimente</p><h2>${pessoa.escolha}</h2>
 <div class="areas" role="group" aria-label="Escolha o assunto" hidden>${sistemas.map(s => `<button type="button" data-area="${s.id}">${s.inicio.area}</button>`).join('')}</div>
-${sistemas.map(painel).join('')}
+<div class="paineis">${sistemas.map(painel).join('')}</div>
 </section>
 <section class="secao largura" id="porque"><p class="mono">por que prumo</p><h2>${pessoa.porque.titulo}</h2>
 <ul class="pq">${pessoa.porque.itens.map((v, i) => `<li><span class="mono">0${i + 1} · ${v.rotulo}</span><h3>${v.titulo}</h3><p>${v.texto}</p></li>`).join('')}</ul>
