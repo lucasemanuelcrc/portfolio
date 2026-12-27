@@ -73,6 +73,10 @@ h1, h2 { letter-spacing:-.045em; line-height:1.04; font-weight:600; text-wrap:ba
 .fotos .celular { position:absolute; right:0; bottom:-3rem; width:20%; border-radius:1.6rem; box-shadow:-1.5rem 1rem 3rem #0b141033 }
 .dock .fotos { padding:0; min-height:20rem }
 .dock .fotos .celular { position:static; width:auto; max-width:100%; box-shadow:none }
+/* a Garagem só tem a tela do celular, e a marca dela é colorida */
+.garagem .fotos { padding:0 }
+.garagem .fotos .celular { position:static; width:min(20rem,80%); margin:auto }
+.topo h1.garagem img { filter:none }
 /* as capturas do Dock trazem uma sombra clara nos cantos, que só aparece sobre fundo branco */
 .fotos img[src*='/dock-'], .tela img[src*='/dock-'] { border-radius:min(62px,5.5vw) }
 .fotos img[src*='dock-terminou'], .tela img[src*='dock-terminou'] { border-radius:99px }

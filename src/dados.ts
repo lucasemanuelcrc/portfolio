@@ -31,7 +31,7 @@ export const pessoa = {
 
 export type Tela = { id: string; nome: string; descricao: string }
 export type Sistema = {
-  id: 'wallet' | 'stash' | 'stack' | 'dock'
+  id: 'wallet' | 'stash' | 'stack' | 'dock' | 'garagem'
   nome: string
   marca: string
   /** A situação de quem usa: não é depoimento. */
@@ -139,6 +139,29 @@ export const sistemas: Sistema[] = [
       { id: 'pergunta', nome: 'Pergunta', descricao: 'A ilha aberta com uma pergunta do Claude Code e duas opções de resposta' },
       { id: 'permissao', nome: 'Permissão', descricao: 'A ilha pedindo permissão para rodar um comando, com os botões Negar e Permitir' },
       { id: 'terminou', nome: 'Terminou', descricao: 'A pílula avisando que o projeto de exemplo terminou' },
+    ],
+  },
+  {
+    id: 'garagem',
+    nome: 'Garagem',
+    inicio: { area: 'Minha moto', fala: 'Quando foi a última troca de óleo?', resposta: 'Garagem: você sabe quanto falta', antes: 'Confiar na memória e passar da hora.', depois: 'Óleo, filtro e corrente mostram quantos km faltam.' },
+    marca: '<img src="/garagem.svg" width="588" height="112" alt="Garagem">',
+    dor: 'Não lembro quando troquei o óleo.',
+    curto: 'Manutenção e gasolina da sua moto.',
+    resumo: 'A garagem virtual da sua moto: manutenção, abastecimento, consumo e gastos, com cópia na sua conta.',
+    porque: { titulo: 'O que foi feito na moto, e quando?', texto: 'A Garagem nasceu para guardar numa tela cada serviço: a data, os km, o produto e quanto custou.' },
+    vantagens: [
+      { titulo: 'Saiba o que vence', texto: 'Óleo, filtro e corrente com os km que faltam.' },
+      { titulo: 'Gasolina sem chute', texto: 'Gasto por semana e por mês, e a média em km/l.' },
+      { titulo: 'Cópia na sua conta', texto: 'Entre com e-mail e os registros ficam guardados.' },
+    ],
+    site: 'https://github.com/lucasemanuelcrc/garagem/releases/latest',
+    botao: 'Baixar para Android',
+    telas: [
+      { id: 'inicio', nome: 'Início', descricao: 'Quilometragem, a moto e as faixas de manutenção' },
+      { id: 'registro', nome: 'Registro', descricao: 'Registro da troca de óleo, com marca, valor, km e data' },
+      { id: 'abastecer', nome: 'Abastecer', descricao: 'Registro de abastecimento, com litros, valor, km e tanque' },
+      { id: 'numeros', nome: 'Números', descricao: 'Consumo em km por litro e gastos' },
     ],
   },
 ]

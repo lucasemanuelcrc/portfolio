@@ -29,6 +29,7 @@
 .tela { border-left:2px solid var(--laser); padding-left:1.5rem; box-shadow:-12px 0 24px -16px var(--laser) }
 .tela img { width:100%; border-radius:1rem; box-shadow:0 30px 60px -35px #0b141066 }
 .tela.dock img { width:auto; box-shadow:none; margin:auto }
+.tela.garagem img { width:auto; max-height:34rem; margin:auto }
 
 .pq { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--b); border:1px solid var(--b) }
 .pq li { background:#fff; padding:2.2rem 1.8rem }
@@ -43,6 +44,7 @@
   .coisa:nth-child(3) { --x:9rem; --y:8rem; --r:11deg; --d:2.1s }
   .coisa:nth-child(4) { --x:6rem; --y:-4rem; --r:8deg; --d:2.6s }
   .coisa:nth-child(5) { --x:-8rem; --y:-6rem; --r:-12deg; --d:3.1s }
+  .coisa:nth-child(6) { --x:7rem; --y:-7rem; --r:10deg; --d:3.6s }
   .coisa::before { animation:surge .4s calc(var(--d) + .8s) both }
   .coisa span { animation:surge .5s calc(var(--d) + .9s) both }
   /* o feixe que passa e põe tudo em foco */

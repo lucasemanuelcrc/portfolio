@@ -30,8 +30,8 @@ const itens = (lista: { titulo: string; texto: string }[]) =>
 const painel = ({ id, nome, site, botao, telas, inicio: { antes, depois } }: Sistema) => `
 <div class="painel" data-painel="${id}"><div>
 <p class="mono">antes</p><p class="antes">${antes}</p><p class="mono">no prumo</p><p class="depois">${depois}</p>
-<a class="botao" href="${site}" ${externo}>${botao}</a><a class="saber" href="/${id}.html">Saber mais sobre o ${nome}</a></div>
-<div class="tela ${id}"><picture>${id === 'dock' ? '' : `<source media="(max-width:760px)" srcset="${imagem(id, telas[0].id, 'celular')}">`}<img src="${imagem(id, telas[0].id, 'computador')}" alt="${telas[0].descricao}" loading="lazy"></picture></div></div>`
+<a class="botao" href="${site}" ${externo}>${botao}</a><a class="saber" href="/${id}.html">Saber mais sobre ${id === 'garagem' ? 'a' : 'o'} ${nome}</a></div>
+<div class="tela ${id}"><picture>${!temComputador(id) ? '' : `<source media="(max-width:760px)" srcset="${imagem(id, telas[0].id, 'celular')}">`}<img src="${imagem(id, telas[0].id, 'computador')}" alt="${telas[0].descricao}" loading="lazy"></picture></div></div>`
 
 const inicio = () => `
 <div class="nivel">
@@ -60,8 +60,9 @@ ${secao('O que significamos para você', `<h2>${pessoa.significado.titulo}</h2>$
 <section class="intencao"><div class="largura"><p class="rotulo">Nossa intenção</p><h2>${pessoa.intencao}</h2></div></section>
 </main>${rodape('')}`
 
-// o Dock é uma ilha de computador; os outros têm a tela grande e a do celular
-const imagem = (id: Sistema['id'], tela: string, aparelho: 'computador' | 'celular') => `/telas/${id}-${tela}${id === 'dock' ? '' : `-${aparelho}`}.webp`
+// o Dock é uma ilha de computador e a Garagem um app de celular; os outros têm a tela grande e a do celular
+const temComputador = (id: Sistema['id']) => id !== 'dock' && id !== 'garagem'
+const imagem = (id: Sistema['id'], tela: string, aparelho: 'computador' | 'celular') => `/telas/${id}-${tela}${id === 'dock' ? '' : `-${temComputador(id) ? aparelho : 'celular'}`}.webp`
 
 const detalhe = (s: Sistema) => {
   const { id, marca, nome, dor, resumo, porque, vantagens, site, botao, telas } = s
@@ -73,7 +74,7 @@ const detalhe = (s: Sistema) => {
 <a class="voltar" href="/#resolver">← Todos os sistemas</a>
 <h1 class="marca ${id}">${marca}</h1><q>${dor}</q><p class="resumo">${resumo}</p><a class="botao" href="${site}" ${externo}>${botao}</a>
 <div class="abas" role="group" aria-label="Telas do ${nome}" hidden>${telas.map((t, i) => `<button type="button" data-computador="${imagem(id, t.id, 'computador')}" data-celular="${imagem(id, t.id, 'celular')}" data-descricao="${t.descricao}" aria-pressed="${i === 0}">${t.nome}</button>`).join('')}</div>
-<div class="fotos">${id === 'dock' ? '' : `<img class="computador" src="${imagem(id, primeira.id, 'computador')}" width="2160" height="1350" alt="${primeira.descricao}">`}<img class="celular" src="${imagem(id, primeira.id, 'celular')}" alt="${primeira.descricao}"></div>
+<div class="fotos">${!temComputador(id) ? '' : `<img class="computador" src="${imagem(id, primeira.id, 'computador')}" width="2160" height="1350" alt="${primeira.descricao}">`}<img class="celular" src="${imagem(id, primeira.id, 'celular')}" alt="${primeira.descricao}"></div>
 </main></div>
 ${secao('Por que existe', `<h2>${porque.titulo}</h2><p>${porque.texto}</p>`)}
 ${secao('O que você ganha', itens(vantagens))}
