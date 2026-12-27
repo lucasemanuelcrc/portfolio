@@ -1,0 +1,84 @@
+/* página inicial: "do torto ao prumo" */
+@import '@fontsource-variable/sora';
+@import '@fontsource-variable/jetbrains-mono';
+
+body { background:#fbfcfb }
+.nivel { --t:#0b1410; --a:#56635c; --verde:#047a4e; --laser:#10c97f; --b:#0b14101c; color:var(--t); font-family:'Sora Variable',system-ui,sans-serif; overflow-x:clip;
+  background-image:radial-gradient(#047a4e1f 1.2px,transparent 1.6px); background-size:26px 26px }
+.nivel .nome { font-family:'Familjen Grotesk Variable',sans-serif }
+.nivel header nav a { color:var(--a); opacity:1 }
+.nivel header nav a:hover { color:var(--t) }
+.mono { font:.75rem/1.55 'JetBrains Mono Variable',monospace; color:var(--verde) }
+.nivel h1, .nivel h2 { letter-spacing:-.045em }
+
+.abre { min-height:calc(100svh - 5.5rem); display:flex; flex-direction:column; text-align:center; padding-bottom:2rem }
+.abre h1 { font-size:clamp(2rem,4.2vw,3.7rem); max-width:19ch; margin:1.5rem auto 0 }
+.abre h1 em { font-style:normal; color:var(--verde) }
+.palco { position:relative; flex:1; min-height:26rem; margin-top:1.5rem; display:grid; grid-template-columns:1fr 1fr; column-gap:6rem; row-gap:2rem; align-content:center; align-items:center }
+.fio { position:absolute; left:50%; top:0; bottom:2.5rem; width:2px; margin-left:-1px; background:var(--laser); box-shadow:0 0 12px var(--laser),0 0 34px #10c97f88; transform-origin:top }
+.fio::after { content:''; position:absolute; left:-14px; bottom:-38px; width:30px; height:40px; background:var(--t); clip-path:polygon(24% 0,76% 0,100% 33%,50% 100%,0 33%) }
+.coisa { grid-column:1; justify-self:end; text-align:left; width:min(100%,24rem); position:relative; border:1px solid var(--b); border-radius:1rem; background:#fff; padding:.9rem 1.2rem; box-shadow:0 10px 30px -20px #0b141055 }
+.coisa:nth-child(odd) { grid-column:2; justify-self:start }
+.coisa::before { content:''; position:absolute; top:50%; left:100%; width:3rem; height:1px; background:var(--verde) }
+.coisa:nth-child(odd)::before { left:auto; right:100% }
+.coisa q { display:block; font-size:1.2rem; font-weight:600 }
+.coisa span { display:block; margin-top:.2rem }
+.rep { align-self:center; margin-top:1rem; border:0; background:none; font:inherit; font-size:.95rem; color:var(--a); text-decoration:underline; text-underline-offset:.3em; cursor:pointer }
+
+.secao { min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding-block:4rem }
+.secao h2 { font-size:clamp(2rem,4.2vw,3.4rem); margin:.8rem 0 2rem }
+.areas { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:2rem }
+.areas[hidden], .painel[hidden], .rep[hidden] { display:none }
+.areas button { border:1px solid var(--b); background:#fff; border-radius:99px; padding:.7rem 1.3rem; font:inherit; color:inherit; cursor:pointer }
+.areas button[aria-pressed=true] { background:var(--t); border-color:var(--t); color:#fff; font-weight:600 }
+.painel { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:3rem; align-items:center; margin-bottom:2rem }
+.antes { color:var(--a) }
+.depois { font-size:1.5rem; font-weight:600; line-height:1.3; letter-spacing:-.02em; margin:.3rem 0 1.6rem }
+.antes + .mono { margin-top:1.4rem }
+.saber { display:block; margin-top:1rem; font-size:.95rem; color:var(--a); text-decoration:underline; text-underline-offset:.3em }
+.nivel .botao { background:var(--t); color:#fff }
+.tela { border-left:2px solid var(--laser); padding-left:1.5rem; box-shadow:-12px 0 24px -16px var(--laser) }
+.tela img { width:100%; border-radius:1rem; box-shadow:0 30px 60px -35px #0b141066 }
+.tela.dock img { width:auto; border-radius:0; box-shadow:none; margin:auto }
+
+.pq { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--b); border:1px solid var(--b) }
+.pq li { background:#fff; padding:2.2rem 1.8rem }
+.pq h3 { font-size:1.5rem; letter-spacing:-.02em; margin:.8rem 0 .5rem }
+.pq p { color:var(--a) }
+.lema { text-align:center; font-size:clamp(2.4rem,6vw,5rem); font-weight:600; letter-spacing:-.045em; line-height:1.1; margin-top:5rem }
+
+.nivel .rodape { background:#fff; color:var(--t); border-top:2px solid var(--laser) }
+.nivel .rodape p, .nivel .fim { color:var(--a) }
+.nivel .fim { border-color:var(--b) }
+
+@media (prefers-reduced-motion:no-preference) {
+  .fio { animation:desce 1.3s .4s cubic-bezier(.3,.7,.2,1) both }
+  .coisa { animation:foca 1.1s var(--d) cubic-bezier(.2,1.2,.3,1) both }
+  .coisa:nth-child(2) { --x:-7rem; --y:5rem; --r:-9deg; --d:1.6s }
+  .coisa:nth-child(3) { --x:9rem; --y:8rem; --r:11deg; --d:2.1s }
+  .coisa:nth-child(4) { --x:6rem; --y:-4rem; --r:8deg; --d:2.6s }
+  .coisa:nth-child(5) { --x:-8rem; --y:-6rem; --r:-12deg; --d:3.1s }
+  .coisa::before { animation:surge .4s calc(var(--d) + .8s) both }
+  .coisa span { animation:surge .5s calc(var(--d) + .9s) both }
+  /* o feixe que passa e põe tudo em foco */
+  .palco::after { content:''; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg,transparent,var(--laser),transparent); box-shadow:0 0 16px var(--laser); opacity:0; pointer-events:none; animation:varre 2.6s 1.4s ease-in-out both }
+  .tela img { animation:nitido .8s ease }
+}
+@media (prefers-reduced-motion:reduce) { .nivel .rep { display:none } }
+@keyframes desce { from { scale:1 0; opacity:0 } }
+@keyframes foca { from { filter:blur(7px); opacity:.3; translate:var(--x) var(--y); rotate:var(--r) } }
+@keyframes surge { from { opacity:0 } }
+@keyframes varre { from { top:0; opacity:1 } 85% { opacity:1 } to { top:100%; opacity:0 } }
+@keyframes nitido { from { filter:blur(12px); opacity:.2 } }
+
+@media (max-width:760px) {
+  .nivel header nav a:nth-child(-n+2) { display:none }
+  .palco { grid-template-columns:1fr; padding-left:2.2rem; row-gap:.8rem }
+  .fio { left:.6rem }
+  .coisa, .coisa:nth-child(odd) { grid-column:1; justify-self:stretch; width:auto }
+  .coisa::before, .coisa:nth-child(odd)::before { left:auto; right:100%; width:1.6rem }
+  .painel { grid-template-columns:1fr; gap:2rem }
+  .tela { padding-left:.9rem }
+  .tela img { width:auto; max-height:32rem; margin:auto }
+  .pq { grid-template-columns:1fr }
+}

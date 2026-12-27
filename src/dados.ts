@@ -15,7 +15,15 @@ export const pessoa = {
     ],
   },
   intencao: 'Criar ferramentas que a gente usa de verdade, simples de entender, para você se sentir no controle.',
-  escolha: 'O que você quer resolver?',
+  escolha: 'O que está fora do lugar?',
+  porque: {
+    titulo: 'Um fio, um peso, e você sabe o que está torto.',
+    itens: [
+      { rotulo: 'a ferramenta', titulo: 'O prumo', texto: 'Quem constrói usa um fio com um peso para ver se a parede está reta.' },
+      { rotulo: 'a ideia', titulo: 'No seu dia', texto: 'Fazemos o mesmo com o que se acumula: contas, ideias, estudo, avisos.' },
+      { rotulo: 'a origem', titulo: 'Problemas reais', texto: 'Cada sistema começou numa dificuldade nossa, antes de virar produto.' },
+    ],
+  },
   convite: 'Precisa de um sistema?',
   email: 'lucasemanuelcrc@gmail.com',
   github: 'https://github.com/lucasemanuelcrc',
@@ -29,6 +37,8 @@ export type Sistema = {
   /** A situação de quem usa: não é depoimento. */
   dor: string
   curto: string
+  /** Página inicial: o assunto, o que passa na cabeça, a resposta, e o antes e depois. */
+  inicio: { area: string; fala: string; resposta: string; antes: string; depois: string }
   resumo: string
   porque: { titulo: string; texto: string }
   vantagens: { titulo: string; texto: string }[]
@@ -43,6 +53,7 @@ export const sistemas: Sistema[] = [
   {
     id: 'wallet',
     nome: 'Wallet',
+    inicio: { area: 'Meu dinheiro', fala: 'A fatura vence sexta.', resposta: 'Wallet: você sabe quanto ainda pode gastar', antes: 'Comprar no cartão e não saber quanto vai sobrar.', depois: 'Cartões, faturas e o que dá para gastar no mês, numa tela.' },
     marca: 'Wallet<i>.</i>',
     dor: 'Não sei para onde o dinheiro vai.',
     curto: 'Cartões, faturas e o quanto dá para gastar.',
@@ -65,6 +76,7 @@ export const sistemas: Sistema[] = [
   {
     id: 'stash',
     nome: 'Stash',
+    inicio: { area: 'Minhas ideias', fala: 'Qual era aquela ideia?', resposta: 'Stash: está guardada', antes: 'Pensar em algo bom e esquecer no dia seguinte.', depois: 'Você escreve uma frase e ela fica guardada no assunto certo.' },
     marca: 'stash<i>.</i>',
     dor: 'Tive uma ideia e esqueci.',
     curto: 'Sua segunda mente.',
@@ -87,6 +99,7 @@ export const sistemas: Sistema[] = [
   {
     id: 'stack',
     nome: 'Stack',
+    inicio: { area: 'Meus estudos', fala: 'Por onde eu começo?', resposta: 'Stack: o próximo passo está ali', antes: 'Querer aprender e não saber por onde começar.', depois: 'Uma trilha mostra o próximo passo e onde você parou.' },
     marca: 'stack<i>_</i>',
     dor: 'Não sei por onde começar a estudar.',
     curto: 'O que estudar e onde você parou.',
@@ -109,6 +122,7 @@ export const sistemas: Sistema[] = [
   {
     id: 'dock',
     nome: 'Dock',
+    inicio: { area: 'Meu computador', fala: 'O Claude está esperando.', resposta: 'Dock: responda sem trocar de janela', antes: 'Voltar ao app toda hora para ver se ele precisa de você.', depois: 'O aviso vem até você, numa ilha no topo do Windows.' },
     marca: '<img src="/dock-escuro.svg" width="404" height="92" alt="Dock">',
     dor: 'Fico voltando ao app para responder.',
     curto: 'Uma ilha no Windows para o Claude Code.',

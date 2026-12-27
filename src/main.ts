@@ -28,3 +28,26 @@ if (abas) {
   }
   abas.hidden = false // sem JavaScript os botões não fariam nada, então ficam escondidos
 }
+
+const areas = document.querySelector<HTMLElement>('.areas')
+
+if (areas) {
+  const botoes = [...areas.querySelectorAll('button')]
+  const paineis = [...document.querySelectorAll<HTMLElement>('.painel')]
+  const ver = (id: string) => {
+    for (const b of botoes) b.ariaPressed = String(b.dataset.area === id)
+    for (const p of paineis) p.hidden = p.dataset.painel !== id
+  }
+  const rep = document.querySelector<HTMLButtonElement>('.rep')!
+  // um ouvinte só: os cartões são recriados ao bagunçar de novo
+  document.addEventListener('click', e => {
+    const alvo = (e.target as Element).closest<HTMLElement>('[data-area]')
+    if (alvo) ver(alvo.dataset.area!)
+  })
+  rep.addEventListener('click', () => {
+    const palco = document.querySelector('.palco')!
+    palco.replaceWith(palco.cloneNode(true))
+  })
+  ver(botoes[0]!.dataset.area!)
+  areas.hidden = rep.hidden = false
+}

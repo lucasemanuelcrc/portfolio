@@ -26,15 +26,33 @@ const secao = (rotulo: string, miolo: string) => `
 const itens = (lista: { titulo: string; texto: string }[]) =>
   `<ul class="tres">${lista.map(v => `<li><h3>${v.titulo}</h3>${v.texto}</li>`).join('')}</ul>`
 
-const cartao = ({ id, marca, dor, curto }: Sistema) => `
-<a class="cartao" href="/${id}.html"><q>${dor}</q><span>${curto}</span><b class="marca ${id}">${marca}<em aria-hidden="true">→</em></b></a>`
+// sem JavaScript os quatro painéis aparecem um embaixo do outro
+const painel = ({ id, nome, site, botao, telas, inicio: { antes, depois } }: Sistema) => `
+<div class="painel" data-painel="${id}"><div>
+<p class="mono">antes</p><p class="antes">${antes}</p><p class="mono">no prumo</p><p class="depois">${depois}</p>
+<a class="botao" href="${site}" ${externo}>${botao}</a><a class="saber" href="/${id}.html">Saber mais sobre o ${nome}</a></div>
+<div class="tela ${id}"><picture>${id === 'dock' ? '' : `<source media="(max-width:760px)" srcset="${imagem(id, telas[0].id, 'celular')}">`}<img src="${imagem(id, telas[0].id, 'computador')}" alt="${telas[0].descricao}" loading="lazy"></picture></div></div>`
 
 const inicio = () => `
+<div class="nivel">
+<header class="largura"><a class="nome" href="/">${pessoa.nome}</a><nav aria-label="Principal"><a href="#resolver">Experimente</a><a href="#porque">Por que prumo</a><a href="/sobre.html">Sobre nós</a><a href="#contato">Contato</a></nav></header>
 <main>
-<section class="abertura largura">${nav()}<div class="logo" role="img" aria-label="prumo"><div class="pendulo"></div><strong>${pessoa.nome}</strong></div><h1>${pessoa.lema}</h1><a class="botao" href="#resolver">Começar ↓</a></section>
-<section class="escolha largura" id="resolver"><h2>${pessoa.escolha}</h2><div>${sistemas.map(cartao).join('')}</div></section>
+<section class="abre largura">
+<h1>Sistemas que põem em ordem o seu <em>dinheiro</em>, suas <em>ideias</em> e seus <em>estudos</em>.</h1>
+<div class="palco"><div class="fio" aria-hidden="true"></div>${sistemas.map(s => `<a class="coisa" href="#resolver" data-area="${s.id}"><q>${s.inicio.fala}</q><span class="mono">→ ${s.inicio.resposta}</span></a>`).join('')}</div>
+<button type="button" class="rep" hidden>Bagunçar de novo</button>
+</section>
+<section class="secao largura" id="resolver"><p class="mono">experimente</p><h2>${pessoa.escolha}</h2>
+<div class="areas" role="group" aria-label="Escolha o assunto" hidden>${sistemas.map(s => `<button type="button" data-area="${s.id}">${s.inicio.area}</button>`).join('')}</div>
+${sistemas.map(painel).join('')}
+</section>
+<section class="secao largura" id="porque"><p class="mono">por que prumo</p><h2>${pessoa.porque.titulo}</h2>
+<ul class="pq">${pessoa.porque.itens.map((v, i) => `<li><span class="mono">0${i + 1} · ${v.rotulo}</span><h3>${v.titulo}</h3><p>${v.texto}</p></li>`).join('')}</ul>
+<p class="lema">${pessoa.lema}</p>
+</section>
 </main>
-${rodape('')}`
+${rodape(' · Telas com dados de exemplo')}
+</div>`
 
 const sobre = () => `${topo()}
 <main>
