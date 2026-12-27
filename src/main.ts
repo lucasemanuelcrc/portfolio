@@ -12,7 +12,7 @@ function deslizar(caixa: HTMLElement, botoes: HTMLButtonElement[]) {
   const tamanhos = new ResizeObserver(mover)
   for (const el of [caixa, ...botoes]) tamanhos.observe(el)
   requestAnimationFrame(() => requestAnimationFrame(() => pilula.classList.add('anima')))
-  return { pilula, mover }
+  return { mover }
 }
 
 const abas = document.querySelector<HTMLElement>('.abas')
@@ -53,7 +53,7 @@ const areas = document.querySelector<HTMLElement>('.areas')
 if (areas) {
   const botoes = [...areas.querySelectorAll('button')]
   const paineis = [...document.querySelectorAll<HTMLElement>('.painel')]
-  const { pilula, mover } = deslizar(areas, botoes)
+  const { mover } = deslizar(areas, botoes)
   const ver = (id: string) => {
     for (const b of botoes) b.ariaPressed = String(b.dataset.area === id)
     for (const p of paineis) p.hidden = p.dataset.painel !== id
@@ -74,28 +74,17 @@ if (areas) {
     const VEZ = 5000, DEPOIS_DO_CLIQUE = 15000
     const secao = areas.closest('section')!
     let espera = Date.now() + VEZ
-    let total = VEZ
     let visivel = false
-    const segurar = (ms: number) => {
-      if (Date.now() + ms <= espera) return
-      espera = Date.now() + ms
-      total = ms
-    }
-    // a linha verde dentro do botão enche até a hora da troca
-    const linha = (p: number) => pilula.style.setProperty('--p', String(Math.min(1, Math.max(0, p))))
+    const segurar = (ms: number) => { espera = Math.max(espera, Date.now() + ms) }
     new IntersectionObserver(([e]) => { visivel = e!.isIntersecting; segurar(VEZ) }, { threshold: .4 }).observe(secao)
     document.addEventListener('click', e => { if ((e.target as Element).closest('[data-area]')) segurar(DEPOIS_DO_CLIQUE) })
     for (const evento of ['pointermove', 'pointerdown', 'keydown']) secao.addEventListener(evento, () => segurar(VEZ))
     setInterval(() => {
       // quem navega pelo teclado não perde o lugar
-      const parado = !visivel || document.hidden || !!secao.querySelector(':focus-visible')
-      linha(parado ? 0 : 1 - (espera - Date.now()) / total)
-      if (parado || Date.now() < espera) return
+      if (Date.now() < espera || !visivel || document.hidden || secao.querySelector(':focus-visible')) return
       const atual = botoes.findIndex(b => b.ariaPressed === 'true')
       ver(botoes[(atual + 1) % botoes.length]!.dataset.area!)
       espera = Date.now() + VEZ
-      total = VEZ
-      linha(0)
     }, 250)
   }
 }

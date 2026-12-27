@@ -24,7 +24,6 @@
 .empilhados .painel[hidden] { display:grid; visibility:hidden }
 .areas button { border:1px solid var(--b); background:transparent; border-radius:99px; padding:.7rem 1.3rem; font:inherit; color:inherit; cursor:pointer }
 .areas button[aria-pressed=true] { border-color:transparent; color:#fff }
-.pilula::after { content:''; position:absolute; left:1.3rem; right:1.3rem; bottom:.4rem; height:2px; border-radius:2px; background:var(--laser); transform-origin:left; transform:scaleX(var(--p,0)); transition:transform .25s linear }
 .painel { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:3rem; align-items:center; margin-bottom:2rem }
 .antes { color:var(--a) }
 .depois { font-size:1.5rem; font-weight:600; line-height:1.3; letter-spacing:-.02em; margin:.3rem 0 1.6rem }
