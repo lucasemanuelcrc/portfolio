@@ -173,7 +173,7 @@ const todos: Sistema[] = [
     nome: 'Streak',
     inicio: { area: 'Meu treino', fala: 'Qual é o treino de hoje?', resposta: 'Streak: já está na tela', antes: 'Chegar na academia sem lembrar a carga da última vez.', depois: 'O treino do dia, a carga e o descanso, uma série por vez.' },
     // trocar a versão no link a cada lançamento
-    site: 'https://github.com/lucasemanuelcrc/streak/releases/download/v0.14/streak-0.14.apk',
+    site: 'https://github.com/lucasemanuelcrc/streak/releases/download/v0.15/streak-0.15.apk',
     botao: 'Baixar para Android',
     marca: '<img src="/streak.svg" width="488" height="120" alt="Streak">',
     dor: 'Não lembro quanto peguei da última vez.',
@@ -182,13 +182,13 @@ const todos: Sistema[] = [
     porque: { titulo: 'O que eu treino hoje, e com quanto?', texto: 'O Streak responde numa tela só, sem rede social nem dieta no caminho. Monte o seu treino ou comece por um pronto.' },
     vantagens: [
       { titulo: 'Uma série por vez', texto: 'Carga e repetições na tela, e o descanso avisa no fim.' },
-      { titulo: 'Veja se evoluiu', texto: 'Gráfico de carga, recordes e histórico em calendário.' },
+      { titulo: 'Veja se evoluiu', texto: 'Carga, recordes e a constância da creatina e do whey.' },
       { titulo: 'Sem conta também', texto: 'Funciona offline; a conta Google é opcional.' },
     ],
     telas: [
       { id: 'hoje', nome: 'Hoje', descricao: 'O treino do dia e o botão de começar' },
       { id: 'treino', nome: 'Treino', descricao: 'Série de supino, com carga, repetições e o descanso contando' },
-      { id: 'como', nome: 'Como fazer', descricao: 'Desenho do supino reto e três frases de como fazer' },
+      { id: 'suplementos', nome: 'Suplementos', descricao: 'Água do dia, com a meta, e as abas de creatina e whey' },
       { id: 'evolucao', nome: 'Evolução', descricao: 'Gráfico de carga do agachamento e o recorde' },
     ],
   },

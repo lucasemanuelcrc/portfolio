@@ -121,7 +121,7 @@ h1, h2 { letter-spacing:-.045em; line-height:1.04; font-weight:600; text-wrap:ba
   .curto { display:block }
   .topo .botao { order:1; margin-top:1.1rem; text-align:center }
   .abas { flex-wrap:nowrap; justify-content:space-between; gap:.35rem; margin-top:1.1rem; overflow-x:auto }
-  .abas button { flex:none; padding:0 .7rem; font-size:.85rem }
+  .abas button { flex:none; padding:0 .65rem; font-size:.85rem }
   .fotos { margin-top:1rem }
   .topo:not(.dock) .fotos .celular { width:auto; max-width:100%; height:25rem; border-radius:1.2rem }
   .bloco.dobra { gap:0; padding-block:0 }
