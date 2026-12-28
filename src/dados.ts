@@ -172,13 +172,13 @@ const todos: Sistema[] = [
     id: 'streak',
     nome: 'Streak',
     inicio: { area: 'Meu treino', fala: 'Qual é o treino de hoje?', resposta: 'Streak: já está na tela', antes: 'Chegar na academia sem lembrar a carga da última vez.', depois: 'O treino do dia, a carga e o descanso, uma série por vez.' },
-    // o repositório é privado: o APK vai junto com o site; trocar o arquivo a cada versão
-    site: '/streak-0.13.apk',
+    // trocar a versão no link a cada lançamento
+    site: 'https://github.com/lucasemanuelcrc/streak/releases/download/v0.14/streak-0.14.apk',
     botao: 'Baixar para Android',
     marca: '<img src="/streak.svg" width="488" height="120" alt="Streak">',
     dor: 'Não lembro quanto peguei da última vez.',
     curto: 'Treino de academia, série a série.',
-    resumo: 'Diário de musculação para Android: o que treinar hoje, quanto colocar na barra e se você está evoluindo. Também lembra da água, da creatina e do whey. Funciona sem internet.',
+    resumo: 'Diário de musculação para Android: o que treinar hoje, quanto colocar na barra e se você está evoluindo. Também lembra da água, da creatina e do whey, e avisa quando sai versão nova. Funciona sem internet.',
     porque: { titulo: 'O que eu treino hoje, e com quanto?', texto: 'O Streak responde numa tela só, sem rede social nem dieta no caminho. Monte o seu treino ou comece por um pronto.' },
     vantagens: [
       { titulo: 'Uma série por vez', texto: 'Carga e repetições na tela, e o descanso avisa no fim.' },
