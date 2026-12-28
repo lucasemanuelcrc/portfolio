@@ -20,7 +20,7 @@ export const pessoa = {
     titulo: 'Um fio, um peso, e você sabe o que está torto.',
     itens: [
       { rotulo: 'a ferramenta', titulo: 'O prumo', texto: 'Quem constrói usa um fio com um peso para ver se a parede está reta.' },
-      { rotulo: 'a ideia', titulo: 'No seu dia', texto: 'Fazemos o mesmo com o que se acumula: contas, ideias, estudo, avisos.' },
+      { rotulo: 'a ideia', titulo: 'No seu dia', texto: 'Fazemos o mesmo com o que se acumula: contas, ideias, treino, avisos.' },
       { rotulo: 'a origem', titulo: 'Problemas reais', texto: 'Cada sistema começou numa dificuldade nossa, antes de virar produto.' },
     ],
   },
