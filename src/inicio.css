@@ -35,10 +35,10 @@
 .quadro img { position:absolute; inset:0; margin:auto; max-width:100%; max-height:100%; border-radius:1rem; box-shadow:0 30px 60px -35px #0b141066 }
 .tela.dock img { box-shadow:none }
 .tela .quadro img[src*='/dock-'] { border-radius:5.5% / 10.7% }
-.tela.garagem .quadro { display:flex; justify-content:center; align-items:center; gap:.9rem }
-.tela.garagem img { position:static; margin:0; min-width:0; max-width:calc(25% - .7rem); max-height:88% }
-.tela.garagem img:nth-child(odd) { translate:0 -5% }
-.tela.garagem img:nth-child(even) { translate:0 5% }
+.tela.celulares .quadro { display:flex; justify-content:center; align-items:center; gap:.9rem }
+.tela.celulares img { position:static; margin:0; min-width:0; max-width:calc(25% - .7rem); max-height:88% }
+.tela.celulares img:nth-child(odd) { translate:0 -5% }
+.tela.celulares img:nth-child(even) { translate:0 5% }
 
 .pq { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--b); border:1px solid var(--b) }
 .pq li { background:#fff; padding:2.2rem 1.8rem }
@@ -60,6 +60,7 @@
   .coisa:nth-child(4) { --x:6rem; --y:-4rem; --r:8deg; --d:2.6s }
   .coisa:nth-child(5) { --x:-8rem; --y:-6rem; --r:-12deg; --d:3.1s }
   .coisa:nth-child(6) { --x:7rem; --y:-7rem; --r:10deg; --d:3.6s }
+  .coisa:nth-child(7) { --x:-7rem; --y:-5rem; --r:-8deg; --d:4.1s }
   .coisa::before { animation:surge .4s calc(var(--d) + .8s) both }
   .coisa span { animation:surge .5s calc(var(--d) + .9s) both }
   /* o feixe que passa e põe tudo em foco */
@@ -82,8 +83,8 @@
   .painel { grid-template-columns:1fr; gap:2rem }
   .tela { padding-left:.9rem }
   .quadro { aspect-ratio:auto; height:30rem }
-  .tela.garagem .quadro { display:grid; grid-template:repeat(2,minmax(0,1fr)) / repeat(2,minmax(0,1fr)); place-items:center }
-  .tela.garagem img { max-width:100%; max-height:100%; height:100%; width:auto }
-  .tela.garagem img:nth-child(n) { translate:none }
+  .tela.celulares .quadro { display:grid; grid-template:repeat(2,minmax(0,1fr)) / repeat(2,minmax(0,1fr)); place-items:center }
+  .tela.celulares img { max-width:100%; max-height:100%; height:100%; width:auto }
+  .tela.celulares img:nth-child(n) { translate:none }
   .pq { grid-template-columns:1fr }
 }

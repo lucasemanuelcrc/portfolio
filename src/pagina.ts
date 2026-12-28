@@ -26,12 +26,14 @@ const secao = (rotulo: string, miolo: string) => `
 const itens = (lista: { titulo: string; texto: string }[]) =>
   `<ul class="tres">${lista.map(v => `<li><h3>${v.titulo}</h3>${v.texto}</li>`).join('')}</ul>`
 
-// sem JavaScript os quatro painéis aparecem um embaixo do outro
+const acao = (site?: string, botao?: string) => site ? `<a class="botao" href="${site}" ${externo}>${botao}</a>` : ''
+
+// sem JavaScript os painéis aparecem um embaixo do outro
 const painel = ({ id, nome, site, botao, telas, inicio: { antes, depois } }: Sistema) => `
 <div class="painel" data-painel="${id}"><div>
 <p class="mono">antes</p><p class="antes">${antes}</p><p class="mono">no prumo</p><p class="depois">${depois}</p>
-<a class="botao" href="${site}" ${externo}>${botao}</a><a class="saber" href="/${id}.html">Saber mais sobre ${id === 'garagem' ? 'a' : 'o'} ${nome}</a></div>
-<div class="tela ${id}"><div class="quadro">${id === 'garagem'
+${acao(site, botao)}<a class="saber" href="/${id}.html">Saber mais sobre ${id === 'garagem' ? 'a' : 'o'} ${nome}</a></div>
+<div class="tela ${id}${soCelular(id) ? ' celulares' : ''}"><div class="quadro">${soCelular(id)
   // um app de celular sozinho deixa o espaço vazio: mostra todas as telas
   ? telas.map(t => `<img src="${imagem(id, t.id, 'celular')}" alt="${t.descricao}" loading="lazy">`).join('')
   : `<picture>${!temComputador(id) ? '' : `<source media="(max-width:760px)" srcset="${imagem(id, telas[0].id, 'celular')}">`}<img src="${imagem(id, telas[0].id, 'computador')}" alt="${telas[0].descricao}" loading="lazy"></picture>`}</div></div></div>`
@@ -63,8 +65,9 @@ ${secao('O que significamos para você', `<h2>${pessoa.significado.titulo}</h2>$
 <section class="intencao"><div class="largura"><p class="rotulo">Nossa intenção</p><h2>${pessoa.intencao}</h2></div></section>
 </main>${rodape('')}`
 
-// o Dock é uma ilha de computador e a Garagem um app de celular; os outros têm a tela grande e a do celular
-const temComputador = (id: Sistema['id']) => id !== 'dock' && id !== 'garagem'
+// o Dock é uma ilha de computador; Garagem e Streak são apps de celular; os outros têm a tela grande e a do celular
+const soCelular = (id: Sistema['id']) => id === 'garagem' || id === 'streak'
+const temComputador = (id: Sistema['id']) => id !== 'dock' && !soCelular(id)
 const imagem = (id: Sistema['id'], tela: string, aparelho: 'computador' | 'celular') => `/telas/${id}-${tela}${id === 'dock' ? '' : `-${temComputador(id) ? aparelho : 'celular'}`}.webp`
 
 const detalhe = (s: Sistema) => {
@@ -75,9 +78,9 @@ const detalhe = (s: Sistema) => {
 <div class="topo ${id}">${topo()}
 <main class="largura">
 <a class="voltar" href="/#resolver">← Todos os sistemas</a>
-<h1 class="marca ${id}">${marca}</h1><q>${dor}</q><p class="resumo">${resumo}</p><a class="botao" href="${site}" ${externo}>${botao}</a>
+<h1 class="marca ${id}">${marca}</h1><q>${dor}</q><p class="resumo">${resumo}</p>${acao(site, botao)}
 <div class="abas" role="group" aria-label="Telas do ${nome}" hidden>${telas.map((t, i) => `<button type="button" data-computador="${imagem(id, t.id, 'computador')}" data-celular="${imagem(id, t.id, 'celular')}" data-descricao="${t.descricao}" aria-pressed="${i === 0}">${t.nome}</button>`).join('')}</div>
-<div class="fotos">${!temComputador(id) ? '' : `<img class="computador" src="${imagem(id, primeira.id, 'computador')}" width="2160" height="1350" alt="${primeira.descricao}">`}<img class="celular" src="${imagem(id, primeira.id, 'celular')}" alt="${primeira.descricao}"></div>
+<div class="fotos${soCelular(id) ? ' celulares' : ''}">${!temComputador(id) ? '' : `<img class="computador" src="${imagem(id, primeira.id, 'computador')}" width="2160" height="1350" alt="${primeira.descricao}">`}<img class="celular" src="${imagem(id, primeira.id, 'celular')}" alt="${primeira.descricao}"></div>
 </main></div>
 ${secao('Por que existe', `<h2>${porque.titulo}</h2><p>${porque.texto}</p>`)}
 ${secao('O que você ganha', itens(vantagens))}

@@ -31,7 +31,7 @@ export const pessoa = {
 
 export type Tela = { id: string; nome: string; descricao: string }
 export type Sistema = {
-  id: 'wallet' | 'stash' | 'stack' | 'dock' | 'garagem'
+  id: 'wallet' | 'stash' | 'stack' | 'dock' | 'garagem' | 'streak'
   nome: string
   marca: string
   /** A situação de quem usa: não é depoimento. */
@@ -42,8 +42,9 @@ export type Sistema = {
   resumo: string
   porque: { titulo: string; texto: string }
   vantagens: { titulo: string; texto: string }[]
-  site: string
-  botao: string
+  /** Sem link público, o sistema fica sem botão. */
+  site?: string
+  botao?: string
   /** A primeira é a que aparece ao abrir. As imagens ficam em public/telas. */
   telas: [Tela, ...Tela[]]
 }
@@ -162,6 +163,27 @@ export const sistemas: Sistema[] = [
       { id: 'registro', nome: 'Registro', descricao: 'Registro da troca de óleo, com marca, valor, km e data' },
       { id: 'abastecer', nome: 'Abastecer', descricao: 'Registro de abastecimento, com litros, valor, km e tanque' },
       { id: 'numeros', nome: 'Números', descricao: 'Consumo em km por litro e gastos' },
+    ],
+  },
+  {
+    id: 'streak',
+    nome: 'Streak',
+    inicio: { area: 'Meu treino', fala: 'Qual é o treino de hoje?', resposta: 'Streak: já está na tela', antes: 'Chegar na academia sem lembrar a carga da última vez.', depois: 'O treino do dia, a carga e o descanso, uma série por vez.' },
+    marca: '<img src="/streak.svg" width="488" height="120" alt="Streak">',
+    dor: 'Não lembro quanto peguei da última vez.',
+    curto: 'Treino de academia, série a série.',
+    resumo: 'Diário de musculação para Android: o que treinar hoje, quanto colocar na barra e se você está evoluindo. Funciona sem internet.',
+    porque: { titulo: 'O que eu treino hoje, e com quanto?', texto: 'O Streak responde numa tela só, sem rede social, dieta ou treino pronto no caminho.' },
+    vantagens: [
+      { titulo: 'Uma série por vez', texto: 'Carga e repetições na tela, e o descanso avisa no fim.' },
+      { titulo: 'Veja se evoluiu', texto: 'Gráfico de carga, recordes e histórico em calendário.' },
+      { titulo: 'Sem conta também', texto: 'Funciona offline; a conta Google é opcional.' },
+    ],
+    telas: [
+      { id: 'hoje', nome: 'Hoje', descricao: 'O treino do dia e o botão de começar' },
+      { id: 'treino', nome: 'Treino', descricao: 'Série de supino, com carga, repetições e o descanso contando' },
+      { id: 'como', nome: 'Como fazer', descricao: 'Desenho do supino reto e três frases de como fazer' },
+      { id: 'evolucao', nome: 'Evolução', descricao: 'Gráfico de carga do agachamento e o recorde' },
     ],
   },
 ]
