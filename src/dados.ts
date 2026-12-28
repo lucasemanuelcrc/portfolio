@@ -134,7 +134,7 @@ export const sistemas: Sistema[] = [
       { titulo: 'Prateleira de arquivos', texto: 'Arraste para a ilha e arraste de volta para onde quiser.' },
       { titulo: 'O que você copiou', texto: 'Os últimos textos copiados, só na memória.' },
     ],
-    site: 'https://github.com/lucasemanuelcrc/dock/releases/tag/v0.2.0',
+    site: 'https://github.com/lucasemanuelcrc/dock/releases/download/v0.2.0/Dock_0.2.0_x64-setup.exe',
     botao: 'Baixar para Windows',
     telas: [
       { id: 'pergunta', nome: 'Pergunta', descricao: 'A ilha aberta com uma pergunta do Claude Code e duas opções de resposta' },
@@ -156,7 +156,7 @@ export const sistemas: Sistema[] = [
       { titulo: 'Gasolina sem chute', texto: 'Gasto por semana e por mês, e a média em km/l.' },
       { titulo: 'Cópia na sua conta', texto: 'Entre com e-mail e os registros ficam guardados.' },
     ],
-    site: 'https://github.com/lucasemanuelcrc/garagem/releases/latest',
+    site: 'https://github.com/lucasemanuelcrc/garagem/releases/download/v1.4/garagem-1.4.apk',
     botao: 'Baixar para Android',
     telas: [
       { id: 'inicio', nome: 'Início', descricao: 'Quilometragem, a moto e as faixas de manutenção' },
@@ -169,6 +169,9 @@ export const sistemas: Sistema[] = [
     id: 'streak',
     nome: 'Streak',
     inicio: { area: 'Meu treino', fala: 'Qual é o treino de hoje?', resposta: 'Streak: já está na tela', antes: 'Chegar na academia sem lembrar a carga da última vez.', depois: 'O treino do dia, a carga e o descanso, uma série por vez.' },
+    // o repositório é privado: o APK vai junto com o site; trocar o arquivo a cada versão
+    site: '/streak-0.8.apk',
+    botao: 'Baixar para Android',
     marca: '<img src="/streak.svg" width="488" height="120" alt="Streak">',
     dor: 'Não lembro quanto peguei da última vez.',
     curto: 'Treino de academia, série a série.',
