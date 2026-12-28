@@ -88,3 +88,22 @@ if (areas) {
     }, 250)
   }
 }
+
+// no celular os textos longos da página de um sistema ficam fechados e abrem ao tocar
+const tela = matchMedia('(max-width:760px)')
+for (const rotulo of document.querySelectorAll('.dobra > .rotulo')) {
+  const miolo = rotulo.nextElementSibling as HTMLElement
+  const botao = Object.assign(document.createElement('button'), { type: 'button', textContent: rotulo.textContent })
+  rotulo.replaceChildren(botao)
+  const abrir = (aberto: boolean) => {
+    botao.ariaExpanded = String(aberto)
+    miolo.hidden = !aberto
+  }
+  botao.addEventListener('click', () => abrir(botao.ariaExpanded !== 'true'))
+  const ajustar = () => {
+    botao.disabled = !tela.matches // no computador é só o rótulo, com o texto sempre à vista
+    abrir(!tela.matches)
+  }
+  tela.addEventListener('change', ajustar)
+  ajustar()
+}

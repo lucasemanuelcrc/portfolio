@@ -49,8 +49,11 @@ export type Sistema = {
   telas: [Tela, ...Tela[]]
 }
 
+// guardados por enquanto: para voltar, tire da lista
+const ocultos: Sistema['id'][] = ['stack', 'garagem']
+
 // na ordem em que foram criados
-export const sistemas: Sistema[] = [
+const todos: Sistema[] = [
   {
     id: 'wallet',
     nome: 'Wallet',
@@ -190,3 +193,5 @@ export const sistemas: Sistema[] = [
     ],
   },
 ]
+
+export const sistemas = todos.filter(s => !ocultos.includes(s.id))

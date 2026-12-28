@@ -20,8 +20,8 @@ const rodape = (nota: string) => `
 const linha = ({ id, marca, dor, curto }: Sistema) => `
 <a class="linha" href="/${id}.html"><strong class="marca ${id}">${marca}</strong><span><q>${dor}</q>${curto}</span><b aria-hidden="true">→</b></a>`
 
-const secao = (rotulo: string, miolo: string) => `
-<section class="bloco largura"><p class="rotulo">${rotulo}</p><div>${miolo}</div></section>`
+const secao = (rotulo: string, miolo: string, classe = '') => `
+<section class="bloco largura${classe}"><p class="rotulo">${rotulo}</p><div>${miolo}</div></section>`
 
 const itens = (lista: { titulo: string; texto: string }[]) =>
   `<ul class="tres">${lista.map(v => `<li><h3>${v.titulo}</h3>${v.texto}</li>`).join('')}</ul>`
@@ -43,7 +43,7 @@ const inicio = () => `
 <header class="largura"><a class="nome" href="/">${pessoa.nome}</a><nav aria-label="Principal"><a href="#resolver">Experimente</a><a href="#porque">Por que prumo</a><a href="/sobre.html">Sobre nós</a><a href="#contato">Contato</a></nav></header>
 <main>
 <section class="abre largura">
-<h1>Sistemas que põem em ordem o seu <em>dinheiro</em>, suas <em>ideias</em> e seus <em>estudos</em>.</h1>
+<h1>Sistemas que põem em ordem o seu <em>dinheiro</em>, suas <em>ideias</em> e seu <em>treino</em>.</h1>
 <div class="palco"><div class="fio" aria-hidden="true"></div>${sistemas.map(s => `<a class="coisa" href="#resolver" data-area="${s.id}"><q>${s.inicio.fala}</q><span class="mono">→ ${s.inicio.resposta}</span></a>`).join('')}</div>
 </section>
 <section class="secao largura" id="resolver"><p class="mono">experimente</p><h2>${pessoa.escolha}</h2>
@@ -71,19 +71,19 @@ const temComputador = (id: Sistema['id']) => id !== 'dock' && !soCelular(id)
 const imagem = (id: Sistema['id'], tela: string, aparelho: 'computador' | 'celular') => `/telas/${id}-${tela}${id === 'dock' ? '' : `-${temComputador(id) ? aparelho : 'celular'}`}.webp`
 
 const detalhe = (s: Sistema) => {
-  const { id, marca, nome, dor, resumo, porque, vantagens, site, botao, telas } = s
+  const { id, marca, nome, dor, curto, resumo, porque, vantagens, site, botao, telas } = s
   const [primeira] = telas
   const proximo = sistemas[(sistemas.indexOf(s) + 1) % sistemas.length]!
   return `
 <div class="topo ${id}">${topo()}
 <main class="largura">
 <a class="voltar" href="/#resolver">← Todos os sistemas</a>
-<h1 class="marca ${id}">${marca}</h1><q>${dor}</q><p class="resumo">${resumo}</p>${acao(site, botao)}
+<h1 class="marca ${id}">${marca}</h1><q>${dor}</q><p class="resumo">${resumo}</p><p class="curto">${curto}</p>${acao(site, botao)}
 <div class="abas" role="group" aria-label="Telas do ${nome}" hidden>${telas.map((t, i) => `<button type="button" data-computador="${imagem(id, t.id, 'computador')}" data-celular="${imagem(id, t.id, 'celular')}" data-descricao="${t.descricao}" aria-pressed="${i === 0}">${t.nome}</button>`).join('')}</div>
 <div class="fotos${soCelular(id) ? ' celulares' : ''}">${!temComputador(id) ? '' : `<img class="computador" src="${imagem(id, primeira.id, 'computador')}" width="2160" height="1350" alt="${primeira.descricao}">`}<img class="celular" src="${imagem(id, primeira.id, 'celular')}" alt="${primeira.descricao}"></div>
 </main></div>
-${secao('Por que existe', `<h2>${porque.titulo}</h2><p>${porque.texto}</p>`)}
-${secao('O que você ganha', itens(vantagens))}
+${secao('Por que existe', `<h2>${porque.titulo}</h2><p>${porque.texto}</p>`, ' dobra')}
+${secao('O que você ganha', itens(vantagens), ' dobra')}
 <section class="lista proximo largura" aria-label="Próximo sistema">${linha(proximo)}</section>
 ${rodape(' · Telas com dados de exemplo')}`
 }

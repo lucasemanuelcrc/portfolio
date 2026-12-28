@@ -62,6 +62,8 @@ h1, h2 { letter-spacing:-.045em; line-height:1.04; font-weight:600; text-wrap:ba
 .topo h1 img { width:min(22rem,80%); filter:brightness(0) }
 .topo q { display:block; font-size:1.6rem; max-width:32ch; margin-bottom:.8rem }
 .resumo { max-width:44ch; color:var(--a) }
+.curto { display:none; color:var(--a) }
+.dobra .rotulo button { all:unset }
 .topo .botao { margin-top:2rem }
 .abas { position:relative; isolation:isolate; display:flex; flex-wrap:wrap; gap:.5rem; margin-top:5rem }
 .abas[hidden] { display:none }
@@ -106,6 +108,31 @@ h1, h2 { letter-spacing:-.045em; line-height:1.04; font-weight:600; text-wrap:ba
   .fotos .computador { display:none }
   .fotos .celular { position:static; width:80%; margin:auto; box-shadow:none }
   .dock .fotos { min-height:12rem }
+
+  /* página de cada sistema, mais curta: a tela logo à vista, o botão embaixo dela e os textos fechados */
+  .topo { padding-bottom:1.5rem }
+  .topo main { display:flex; flex-direction:column }
+  .voltar { align-self:flex-start }
+  .topo h1 { font-size:3rem; margin:.5rem 0 .2rem }
+  .topo h1 img { width:min(12rem,60%) }
+  .topo q, .resumo { display:none }
+  .curto { display:block }
+  .topo .botao { order:1; margin-top:1.1rem; text-align:center }
+  .abas { flex-wrap:nowrap; justify-content:space-between; gap:.35rem; margin-top:1.1rem; overflow-x:auto }
+  .abas button { flex:none; padding:0 .7rem; font-size:.85rem }
+  .fotos { margin-top:1rem }
+  .topo:not(.dock) .fotos .celular { width:auto; max-width:100%; height:25rem; border-radius:1.2rem }
+  .bloco.dobra { gap:0; padding-block:0 }
+  .dobra .rotulo { margin:0 }
+  .dobra .rotulo button { display:flex; justify-content:space-between; width:100%; padding:1.1rem 0; font:600 1rem/1.4 'Sora Variable',sans-serif; color:var(--t); cursor:pointer }
+  .dobra .rotulo button:focus-visible { outline:2px solid var(--laser) }
+  .dobra .rotulo button::after { content:'+'; color:var(--verde); font-size:1.3rem; line-height:1 }
+  .dobra .rotulo button[aria-expanded=true]::after { content:'−' }
+  .dobra > div { padding-bottom:1.5rem }
+  .dobra h2 { font-size:1.4rem }
+  .proximo { margin-block:1rem }
+  .topo ~ .rodape .faixa { align-items:center; padding-block:1rem }
+  .topo ~ .rodape .faixa > :not(.chamada), .topo ~ .rodape .chamada span { display:none }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
 
