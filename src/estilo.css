@@ -82,6 +82,8 @@ h1, h2 { letter-spacing:-.045em; line-height:1.04; font-weight:600; text-wrap:ba
 .fotos.celulares { padding:0 }
 .fotos.celulares .celular { position:static; width:min(20rem,80%); margin:auto }
 .topo h1.garagem img, .topo h1.streak img { filter:none }
+/* telas claras sobre fundo claro precisam de contorno */
+.fotos.celulares .celular, .tela.celulares img { outline:1px solid var(--b) }
 /* as capturas do Dock trazem uma sombra clara nos cantos, que só aparece sobre fundo branco */
 .fotos img[src*='/dock-'], .tela img[src*='/dock-'] { border-radius:min(62px,5.5vw) }
 .fotos img[src*='dock-terminou'], .tela img[src*='dock-terminou'] { border-radius:99px }
