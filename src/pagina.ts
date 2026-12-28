@@ -43,7 +43,7 @@ const inicio = () => `
 <header class="largura"><a class="nome" href="/">${pessoa.nome}</a><nav aria-label="Principal"><a href="#resolver">Experimente</a><a href="#porque">Por que prumo</a><a href="/sobre.html">Sobre nós</a><a href="#contato">Contato</a></nav></header>
 <main>
 <section class="abre largura">
-<h1>Sistemas que põem em ordem o seu <em>dinheiro</em>, suas <em>ideias</em> e seu <em>treino</em>.</h1>
+<h1>Sistemas que põem em ordem o seu <em>dinheiro</em> e o seu <em>treino</em>.</h1>
 <div class="palco"><div class="fio" aria-hidden="true"></div>${sistemas.map(s => `<a class="coisa" href="#resolver" data-area="${s.id}"><q>${s.inicio.fala}</q><span class="mono">→ ${s.inicio.resposta}</span></a>`).join('')}</div>
 </section>
 <section class="secao largura" id="resolver"><p class="mono">experimente</p><h2>${pessoa.escolha}</h2>
