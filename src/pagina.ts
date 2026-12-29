@@ -36,7 +36,7 @@ ${acao(site, botao)}<a class="saber" href="/${id}.html">Saber mais sobre ${id ==
 <div class="tela ${id}${soCelular(id) ? ' celulares' : ''}"><div class="quadro">${soCelular(id)
   // um app de celular sozinho deixa o espaço vazio: mostra todas as telas
   ? telas.map(t => `<img src="${imagem(id, t.id, 'celular')}" alt="${t.descricao}" loading="lazy">`).join('')
-  : `<picture>${!temComputador(id) ? '' : `<source media="(max-width:760px)" srcset="${imagem(id, telas[0].id, 'celular')}">`}<img src="${imagem(id, telas[0].id, 'computador')}" alt="${telas[0].descricao}" loading="lazy"></picture>`}</div></div></div>`
+  : `<img class="pc" src="${imagem(id, telas[0].id, 'computador')}" alt="${telas[0].descricao}" loading="lazy">${!temComputador(id) ? '' : `<img class="cel" src="${imagem(id, telas[0].id, 'celular')}" alt="${telas[0].descricao} no celular" loading="lazy">`}`}</div></div></div>`
 
 const inicio = () => `
 <div class="nivel">
