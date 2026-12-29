@@ -10,8 +10,8 @@ export const pessoa = {
     titulo: 'Menos coisa na cabeça, mais clareza para seguir.',
     itens: [
       { titulo: 'Saber', texto: 'quanto ainda pode gastar.' },
-      { titulo: 'Lembrar', texto: 'da ideia que você teve.' },
-      { titulo: 'Começar', texto: 'sabendo por onde.' },
+      { titulo: 'Lembrar', texto: 'da carga da última vez.' },
+      { titulo: 'Começar', texto: 'o treino sabendo o que fazer.' },
     ],
   },
   intencao: 'Criar ferramentas que a gente usa de verdade, simples de entender, para você se sentir no controle.',
