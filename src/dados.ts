@@ -173,7 +173,7 @@ const todos: Sistema[] = [
     nome: 'Streak',
     inicio: { area: 'Meu treino', fala: 'Qual é o treino de hoje?', resposta: 'Streak: já está na tela', antes: 'Chegar na academia sem lembrar a carga da última vez.', depois: 'O treino do dia, a carga e o descanso, uma série por vez.' },
     // trocar a versão no link a cada lançamento
-    site: 'https://github.com/lucasemanuelcrc/streak/releases/download/v0.19/streak-0.19.apk',
+    site: 'https://github.com/lucasemanuelcrc/streak/releases/download/v0.20/streak-0.20.apk',
     botao: 'Baixar para Android',
     marca: '<img src="/streak.svg" width="488" height="120" alt="Streak">',
     dor: 'Não lembro quanto peguei da última vez.',
