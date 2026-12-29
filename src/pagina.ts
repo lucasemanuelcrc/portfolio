@@ -34,8 +34,8 @@ const painel = ({ id, nome, site, botao, telas, inicio: { antes, depois } }: Sis
 <p class="mono">antes</p><p class="antes">${antes}</p><p class="mono">no prumo</p><p class="depois">${depois}</p>
 ${acao(site, botao)}<a class="saber" href="/${id}.html">Saber mais sobre ${id === 'garagem' ? 'a' : 'o'} ${nome}</a></div>
 <div class="tela ${id}${soCelular(id) ? ' celulares' : ''}"><div class="quadro">${soCelular(id)
-  // um app de celular sozinho deixa o espaço vazio: mostra todas as telas
-  ? telas.map(t => `<img src="${imagem(id, t.id, 'celular')}" alt="${t.descricao}" loading="lazy">`).join('')
+  // um app de celular sozinho deixa o espaço vazio: mostra as quatro primeiras telas
+  ? telas.slice(0, 4).map(t => `<img src="${imagem(id, t.id, 'celular')}" alt="${t.descricao}" loading="lazy">`).join('')
   : `<img class="pc" src="${imagem(id, telas[0].id, 'computador')}" alt="${telas[0].descricao}" loading="lazy">${!temComputador(id) ? '' : `<img class="cel" src="${imagem(id, telas[0].id, 'celular')}" alt="${telas[0].descricao} no celular" loading="lazy">`}`}</div></div></div>`
 
 const inicio = () => `
