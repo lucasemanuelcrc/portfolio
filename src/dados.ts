@@ -58,7 +58,7 @@ const todos: Sistema[] = [
     id: 'wallet',
     nome: 'Wallet',
     inicio: { area: 'Meu dinheiro', fala: 'A fatura vence sexta.', resposta: 'Wallet: você sabe quanto ainda pode gastar', antes: 'Comprar no cartão e não saber quanto vai sobrar.', depois: 'Cartões, faturas e o que dá para gastar no mês, numa tela.' },
-    marca: 'Wallet<i>.</i>',
+    marca: 'wallet',
     dor: 'Não sei para onde o dinheiro vai.',
     curto: 'Cartões, faturas e o quanto dá para gastar.',
     resumo: 'Contas, cartões e planejamento em um só lugar, para saber quanto ainda dá para gastar no mês.',
@@ -71,7 +71,7 @@ const todos: Sistema[] = [
     site: 'https://wallet-phi-ivory.vercel.app/',
     botao: 'Abrir o Wallet',
     telas: [
-      { id: 'inicio', nome: 'Início', descricao: 'Saldo geral, últimos lançamentos, metas e cobranças chegando' },
+      { id: 'inicio', nome: 'Início', descricao: 'Saldo nas contas, contas a confirmar, últimos lançamentos e metas' },
       { id: 'extrato', nome: 'Extrato', descricao: 'Receitas e despesas do mês, separadas por dia' },
       { id: 'contas', nome: 'Contas', descricao: 'Saldo de cada conta e fatura do cartão' },
       { id: 'planejamento', nome: 'Plano', descricao: 'Gastos fixos, metas, limites e orçamento do mês' },

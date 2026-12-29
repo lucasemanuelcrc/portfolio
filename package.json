@@ -13,8 +13,7 @@
     "@fontsource-variable/jetbrains-mono": "^6.0.0",
     "@fontsource-variable/martian-mono": "^6.0.0",
     "@fontsource-variable/sora": "^6.0.0",
-    "@fontsource/fraunces": "^6.0.0",
-    "@fontsource/young-serif": "^6.0.0"
+    "@fontsource/fraunces": "^6.0.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
