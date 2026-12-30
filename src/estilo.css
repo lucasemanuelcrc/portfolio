@@ -1,5 +1,3 @@
-@import '@fontsource/fraunces/latin-300-italic.css';
-@import '@fontsource-variable/martian-mono/wdth.css';
 @import '@fontsource-variable/sora';
 @import '@fontsource-variable/jetbrains-mono';
 
@@ -49,14 +47,11 @@ h1, h2 { letter-spacing:-.045em; line-height:1.04; font-weight:600; text-wrap:ba
 .marca i { font-style:normal }
 .marca.wallet { font-weight:600; letter-spacing:-.045em }
 .marca.wallet::before { content:''; display:inline-block; width:.8em; height:.8em; margin-right:.2em; background:url(/wallet.svg) center/contain no-repeat }
-.marca.stash { font-family:Fraunces,serif; font-style:italic }
-.marca.stack { font-family:'Martian Mono Variable',monospace; font-stretch:80%; font-weight:700; letter-spacing:-.06em }
 
 /* o alto da página de cada sistema fecha com o feixe do laser */
 .topo { padding-bottom:6rem; border-bottom:2px solid var(--laser); box-shadow:0 14px 28px -20px var(--laser) }
 .voltar { display:inline-block; padding:.5rem 0; color:var(--a) }
 .topo h1 { font-size:clamp(4rem,9vw,7.5rem); font-weight:400; margin:3rem 0 1.2rem }
-.topo h1.stack { font-weight:700 }
 .topo h1.marca i { color:var(--verde) }
 .topo h1 img { width:min(22rem,80%); filter:brightness(0) }
 .topo q { display:block; font-size:1.6rem; max-width:32ch; margin-bottom:.8rem }
@@ -75,17 +70,11 @@ h1, h2 { letter-spacing:-.045em; line-height:1.04; font-weight:600; text-wrap:ba
 .fotos { position:relative; margin-top:1.5rem; padding-right:9% }
 .fotos .computador { width:100%; border-radius:1rem; outline:1px solid var(--b); box-shadow:0 30px 60px -35px #0b141066 }
 .fotos .celular { position:absolute; right:0; bottom:-3rem; width:20%; border-radius:1.6rem; box-shadow:-1.5rem 1rem 3rem #0b141033 }
-.dock .fotos { padding:0; min-height:20rem }
-.dock .fotos .celular { position:static; width:auto; max-width:100%; box-shadow:none }
-/* a Garagem só tem a tela do celular, e a marca dela é colorida */
 .fotos.celulares { padding:0 }
 .fotos.celulares .celular { position:static; width:min(20rem,80%); margin:auto }
-.topo h1.garagem img, .topo h1.streak img { filter:none }
+.topo h1.streak img { filter:none }
 /* telas claras sobre fundo claro precisam de contorno */
 .fotos.celulares .celular { outline:1px solid var(--b) }
-/* as capturas do Dock trazem uma sombra clara nos cantos, que só aparece sobre fundo branco */
-.fotos img[src*='/dock-'], .tela img[src*='/dock-'] { border-radius:min(62px,5.5vw) }
-.fotos img[src*='dock-terminou'], .tela img[src*='dock-terminou'] { border-radius:99px }
 
 .rodape { background:#fff; border-top:2px solid var(--laser) }
 .faixa { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:2rem; padding-block:2.5rem }
@@ -108,7 +97,6 @@ h1, h2 { letter-spacing:-.045em; line-height:1.04; font-weight:600; text-wrap:ba
   .fotos { padding:0 }
   .fotos .computador { display:none }
   .fotos .celular { position:static; width:80%; margin:auto; box-shadow:none }
-  .dock .fotos { min-height:12rem }
 
   /* página de cada sistema, mais curta: a tela logo à vista, o botão embaixo dela e os textos fechados */
   .topo { padding-bottom:1.5rem }
@@ -122,7 +110,7 @@ h1, h2 { letter-spacing:-.045em; line-height:1.04; font-weight:600; text-wrap:ba
   .abas { flex-wrap:nowrap; justify-content:space-between; gap:.35rem; margin-top:1.1rem; overflow-x:auto }
   .abas button { flex:none; padding:0 .65rem; font-size:.85rem }
   .fotos { margin-top:1rem }
-  .topo:not(.dock) .fotos .celular { width:auto; max-width:100%; height:25rem; border-radius:1.2rem }
+  .topo .fotos .celular { width:auto; max-width:100%; height:25rem; border-radius:1.2rem }
   .bloco.dobra { gap:0; padding-block:0 }
   .dobra .rotulo { margin:0 }
   .dobra .rotulo button { display:flex; justify-content:space-between; width:100%; padding:1.1rem 0; font:600 1rem/1.4 'Sora Variable',sans-serif; color:var(--t); cursor:pointer }

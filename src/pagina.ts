@@ -32,11 +32,11 @@ const acao = (site?: string, botao?: string) => site ? `<a class="botao" href="$
 const painel = ({ id, nome, site, botao, telas, inicio: { antes, depois } }: Sistema) => `
 <div class="painel" data-painel="${id}"><div>
 <p class="mono">antes</p><p class="antes">${antes}</p><p class="mono">no prumo</p><p class="depois">${depois}</p>
-${acao(site, botao)}<a class="saber" href="/${id}.html">Saber mais sobre ${id === 'garagem' ? 'a' : 'o'} ${nome}</a></div>
+${acao(site, botao)}<a class="saber" href="/${id}.html">Saber mais sobre o ${nome}</a></div>
 <div class="tela ${id}${soCelular(id) ? ' celulares' : ''}"><div class="quadro">${soCelular(id)
   // um app de celular sozinho deixa o espaço vazio: mostra as quatro primeiras telas
   ? telas.slice(0, 4).map(t => `<img src="${imagem(id, t.id, 'celular')}" alt="${t.descricao}" loading="lazy">`).join('')
-  : `<img class="pc" src="${imagem(id, telas[0].id, 'computador')}" alt="${telas[0].descricao}" loading="lazy">${!temComputador(id) ? '' : `<img class="cel" src="${imagem(id, telas[0].id, 'celular')}" alt="${telas[0].descricao} no celular" loading="lazy">`}`}</div></div></div>`
+  : `<img class="pc" src="${imagem(id, telas[0].id, 'computador')}" alt="${telas[0].descricao}" loading="lazy"><img class="cel" src="${imagem(id, telas[0].id, 'celular')}" alt="${telas[0].descricao} no celular" loading="lazy">`}</div></div></div>`
 
 const inicio = () => `
 <div class="nivel">
@@ -65,10 +65,9 @@ ${secao('O que significamos para você', `<h2>${pessoa.significado.titulo}</h2>$
 <section class="intencao"><div class="largura"><p class="rotulo">Nossa intenção</p><h2>${pessoa.intencao}</h2></div></section>
 </main>${rodape('')}`
 
-// o Dock é uma ilha de computador; Garagem e Streak são apps de celular; os outros têm a tela grande e a do celular
-const soCelular = (id: Sistema['id']) => id === 'garagem' || id === 'streak'
-const temComputador = (id: Sistema['id']) => id !== 'dock' && !soCelular(id)
-const imagem = (id: Sistema['id'], tela: string, aparelho: 'computador' | 'celular') => `/telas/${id}-${tela}${id === 'dock' ? '' : `-${temComputador(id) ? aparelho : 'celular'}`}.webp`
+// o Streak é um app de celular; o Wallet tem a tela grande e a do celular
+const soCelular = (id: Sistema['id']) => id === 'streak'
+const imagem = (id: Sistema['id'], tela: string, aparelho: 'computador' | 'celular') => `/telas/${id}-${tela}-${soCelular(id) ? 'celular' : aparelho}.webp`
 
 const detalhe = (s: Sistema) => {
   const { id, marca, nome, dor, curto, resumo, porque, vantagens, site, botao, telas } = s
@@ -80,7 +79,7 @@ const detalhe = (s: Sistema) => {
 <a class="voltar" href="/#resolver">← Todos os sistemas</a>
 <h1 class="marca ${id}">${marca}</h1><q>${dor}</q><p class="resumo">${resumo}</p><p class="curto">${curto}</p>${acao(site, botao)}
 <div class="abas" role="group" aria-label="Telas do ${nome}" hidden>${telas.map((t, i) => `<button type="button" data-computador="${imagem(id, t.id, 'computador')}" data-celular="${imagem(id, t.id, 'celular')}" data-descricao="${t.descricao}" aria-pressed="${i === 0}">${t.nome}</button>`).join('')}</div>
-<div class="fotos${soCelular(id) ? ' celulares' : ''}">${!temComputador(id) ? '' : `<img class="computador" src="${imagem(id, primeira.id, 'computador')}" width="2160" height="1350" alt="${primeira.descricao}">`}<img class="celular" src="${imagem(id, primeira.id, 'celular')}" alt="${primeira.descricao}"></div>
+<div class="fotos${soCelular(id) ? ' celulares' : ''}">${soCelular(id) ? '' : `<img class="computador" src="${imagem(id, primeira.id, 'computador')}" width="2160" height="1350" alt="${primeira.descricao}">`}<img class="celular" src="${imagem(id, primeira.id, 'celular')}" alt="${primeira.descricao}"></div>
 </main></div>
 ${secao('Por que existe', `<h2>${porque.titulo}</h2><p>${porque.texto}</p>`, ' dobra')}
 ${secao('O que você ganha', itens(vantagens), ' dobra')}

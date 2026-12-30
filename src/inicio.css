@@ -36,8 +36,6 @@
 .quadro .pc { left:0; top:6%; width:90%; border:1px solid var(--b); border-radius:.9rem; box-shadow:0 34px 60px -30px #0b141070 }
 .quadro .cel, .celulares img { border:3px solid var(--t); border-radius:12%/5.6%; box-shadow:0 30px 40px -24px #0b141080 }
 .quadro .cel { right:0; bottom:0; width:23% }
-.tela.dock img { box-shadow:none }
-.tela .quadro img[src*='/dock-'] { border-radius:5.5% / 10.7% }
 /* app de celular: as quatro telas em leque */
 .celulares img { width:25% }
 .celulares img:nth-child(1) { left:2%; top:7%; rotate:-9deg }
