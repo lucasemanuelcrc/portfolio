@@ -32,7 +32,7 @@ const acao = (site?: string, botao?: string) => site ? `<a class="botao" href="$
 const painel = ({ id, nome, site, botao, telas, inicio: { antes, depois } }: Sistema) => `
 <div class="painel" data-painel="${id}"><div>
 <p class="mono">antes</p><p class="antes">${antes}</p><p class="mono">no prumo</p><p class="depois">${depois}</p>
-${acao(site, botao)}<a class="saber" href="/${id}.html">Saber mais sobre o ${nome}</a></div>
+${acao(site, botao)}<a class="saber" href="/${id}.html">Saber mais sobre ${id === 'garagem' ? 'a' : 'o'} ${nome}</a></div>
 <div class="tela ${id}${soCelular(id) ? ' celulares' : ''}"><div class="quadro">${soCelular(id)
   // um app de celular sozinho deixa o espaço vazio: mostra as quatro primeiras telas
   ? telas.slice(0, 4).map(t => `<img src="${imagem(id, t.id, 'celular')}" alt="${t.descricao}" loading="lazy">`).join('')
@@ -43,7 +43,7 @@ const inicio = () => `
 <header class="largura"><a class="nome" href="/">${pessoa.nome}</a><nav aria-label="Principal"><a href="#resolver">Experimente</a><a href="#porque">Por que prumo</a><a href="/sobre.html">Sobre nós</a><a href="#contato">Contato</a></nav></header>
 <main>
 <section class="abre largura">
-<h1>Sistemas que põem em ordem o seu <em>dinheiro</em> e o seu <em>treino</em>.</h1>
+<h1>Sistemas que põem em ordem o seu <em>dinheiro</em>, o seu <em>treino</em> e a sua <em>moto</em>.</h1>
 <div class="palco"><div class="fio" aria-hidden="true"></div>${sistemas.map(s => `<a class="coisa" href="#resolver" data-area="${s.id}"><q>${s.inicio.fala}</q><span class="mono">→ ${s.inicio.resposta}</span></a>`).join('')}</div>
 </section>
 <section class="secao largura" id="resolver"><p class="mono">experimente</p><h2>${pessoa.escolha}</h2>
@@ -65,8 +65,8 @@ ${secao('O que significamos para você', `<h2>${pessoa.significado.titulo}</h2>$
 <section class="intencao"><div class="largura"><p class="rotulo">Nossa intenção</p><h2>${pessoa.intencao}</h2></div></section>
 </main>${rodape('')}`
 
-// o Streak é um app de celular; o Wallet tem a tela grande e a do celular
-const soCelular = (id: Sistema['id']) => id === 'streak'
+// Streak e Garagem são apps de celular; o Wallet tem a tela grande e a do celular
+const soCelular = (id: Sistema['id']) => id !== 'wallet'
 const imagem = (id: Sistema['id'], tela: string, aparelho: 'computador' | 'celular') => `/telas/${id}-${tela}-${soCelular(id) ? 'celular' : aparelho}.webp`
 
 const detalhe = (s: Sistema) => {

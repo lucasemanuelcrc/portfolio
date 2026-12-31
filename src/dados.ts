@@ -31,7 +31,7 @@ export const pessoa = {
 
 export type Tela = { id: string; nome: string; descricao: string }
 export type Sistema = {
-  id: 'wallet' | 'streak'
+  id: 'wallet' | 'streak' | 'garagem'
   nome: string
   marca: string
   /** A situação de quem usa: não é depoimento. */
@@ -97,6 +97,29 @@ export const sistemas: Sistema[] = [
       { id: 'exercicios', nome: 'Exercícios', descricao: 'Exercícios separados em seis partes do corpo, com busca' },
       { id: 'evolucao', nome: 'Evolução', descricao: 'Gráfico de carga da puxada e o recorde' },
       { id: 'suplementos', nome: 'Suplementos', descricao: 'Água do dia, com a meta, e as abas de creatina e whey' },
+    ],
+  },
+  {
+    id: 'garagem',
+    nome: 'Garagem',
+    inicio: { area: 'Minha moto', fala: 'Quando foi a última troca de óleo?', resposta: 'Garagem: você sabe o que vence', antes: 'Confiar na memória e passar da hora.', depois: 'A próxima manutenção, quantos km faltam e a data prevista pelo seu ritmo.' },
+    marca: 'garagem',
+    dor: 'Não lembro quando troquei o óleo.',
+    curto: 'Manutenção, abastecimento e gastos da moto.',
+    resumo: 'A garagem virtual da sua moto, para Android. Você anota abastecimentos, manutenções e gastos, e o app diz o que vence e quando. Funciona sem conta e sem internet.',
+    porque: { titulo: 'O que vence na moto, e quando?', texto: 'Óleo, pneus, pastilhas e documento têm cada um o seu prazo. A Garagem guarda o que foi feito e avisa o que vem depois.' },
+    vantagens: [
+      { titulo: 'Saiba o que vence', texto: 'Itens por km e por meses, documentos com vencimento e o histórico.' },
+      { titulo: 'No posto, sem procurar', texto: 'As pressões em números grandes e um lembrete para calibrar.' },
+      { titulo: 'Quanto a moto custa', texto: 'Total do mês, custo por km, consumo e para onde foi o dinheiro.' },
+    ],
+    // sem site: ainda não há versão publicada para baixar
+    telas: [
+      { id: 'hoje', nome: 'Hoje', descricao: 'A próxima manutenção, quantos km faltam e o fio que desenha a moto' },
+      { id: 'revisoes', nome: 'Revisões', descricao: 'Itens da moto por km e por meses, calibragem e documento' },
+      { id: 'calibragem', nome: 'Calibragem', descricao: 'Pressão dos pneus dianteiro e traseiro em números grandes' },
+      { id: 'gastos', nome: 'Gastos', descricao: 'Total do mês, custo por km, consumo e para onde foi o dinheiro' },
+      { id: 'abastecer', nome: 'Abastecer', descricao: 'Registro de abastecimento, com valor, preço do litro e km' },
     ],
   },
 ]

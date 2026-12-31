@@ -47,6 +47,8 @@ h1, h2 { letter-spacing:-.045em; line-height:1.04; font-weight:600; text-wrap:ba
 .marca i { font-style:normal }
 .marca.wallet { font-weight:600; letter-spacing:-.045em }
 .marca.wallet::before { content:''; display:inline-block; width:.8em; height:.8em; margin-right:.2em; background:url(/wallet.svg) center/contain no-repeat }
+.marca.garagem { font-weight:600; letter-spacing:-.045em }
+.marca.garagem::before { content:''; display:inline-block; width:.8em; height:.8em; margin-right:.2em; background:url(/garagem.svg) center/contain no-repeat }
 
 /* o alto da página de cada sistema fecha com o feixe do laser */
 .topo { padding-bottom:6rem; border-bottom:2px solid var(--laser); box-shadow:0 14px 28px -20px var(--laser) }
